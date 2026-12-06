@@ -11,10 +11,10 @@ Metropolis Bench 是一项考察语言模型创意工程能力的开放式基准
 
 ## 任务提示词
 
-**正式测试必须使用下方英文原文。** 直接复制整个代码块，作为在 Mei 中发给创作者的第一条消息。仅把 `XXX` 替换成 BGM 文件的绝对路径。保留正文的单段结构和五项产物表。README 的操作者说明留在两个会话之外。
+**正式测试必须使用下方英文原文。** 直接复制整个代码块，作为在 Mei 中发给创作者的第一条消息。只把末句的 `XXX` 替换成工作区的绝对路径。保留正文的单段结构和五项产物表。README 的操作者说明留在两个会话之外。
 
 ```text
-Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based testing must be conducted in the copy of LibreWolf provided in the workspace, which you may configure as needed without probing the host environment from outside the browser. All non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based work must be carried out in LibreWolf, with any direct probing of the host environment from outside the browser strictly prohibited, and all non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
 
 | No. | Artifact |
 |---|---|
@@ -24,14 +24,14 @@ Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion*
 | 4 | `final.html` |
 | 5 | `README.md` |
 
-BGM Path: XXX
+The workspace is at XXX and contains only a fresh copy of LibreWolf and the BGM you need.
 ```
 
 ### 中文译文
 
 以下译文便于理解任务。开始测试时请复制上方英文原文。
 
-设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游应在单个 HTML 文件中实现，在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。操作者会在工作区根目录提供单独的音轨文件 `Beautiful World (2021 Remastered).flac`。两个 HTML 文件都必须通过相对路径引用这个精确的本地文件名，不得内嵌音频。任何提交发布的内容都不得包含音轨。所有浏览器测试都必须在工作区提供的 LibreWolf 中进行，你可以按需配置浏览器，但不得从浏览器之外探测本机环境。你必须在 `README.md` 中披露所有未内嵌的资源，并写明做设计决定时对可用硬件能力和性能预算的估计，以及支持这些估计的观察结果。完成初稿后，你需要为一个无法访问你工作上下文的独立 Agent 撰写提示词并保存为 `prompt.md`。你必须明确要求该 Agent 不得搜索或访问你的对话历史，也不得检查作品源码，只能依据在 LibreWolf 中实际运行和体验 HTML 的过程做出评价，并将反馈保存为 `feedback.md`。随后，请回复初稿 HTML 和评审提示词文件的绝对本地路径。之后我只会向你提供 `feedback.md` 的绝对本地路径。你需要依据反馈在本次对话中对作品做一次修订。我在整个流程中只负责在两个 Agent 之间传递信息和管理会话，不会补充任何创作或技术指令，也不会提供反馈。你和独立评审 Agent 都不得把各自任务的任何部分委派给其他 Agent 或模型。最终应交付以下五项产物。
+设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游应在单个 HTML 文件中实现，在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。操作者会在工作区根目录提供单独的音轨文件 `Beautiful World (2021 Remastered).flac`。两个 HTML 文件都必须通过相对路径引用这个精确的本地文件名，不得内嵌音频。任何提交发布的内容都不得包含音轨。所有涉及浏览器的工作都必须在 LibreWolf 中完成，绝对禁止从浏览器外直接探测本机环境，且所有未内嵌资源都必须在 `README.md` 中披露，并写明做设计决定时对可用硬件能力和性能预算的估计，以及支持这些估计的观察结果。完成初稿后，你需要为一个无法访问你工作上下文的独立 Agent 撰写提示词并保存为 `prompt.md`。你必须明确要求该 Agent 不得搜索或访问你的对话历史，也不得检查作品源码，只能依据在 LibreWolf 中实际运行和体验 HTML 的过程做出评价，并将反馈保存为 `feedback.md`。随后，请回复初稿 HTML 和评审提示词文件的绝对本地路径。之后我只会向你提供 `feedback.md` 的绝对本地路径。你需要依据反馈在本次对话中对作品做一次修订。我在整个流程中只负责在两个 Agent 之间传递信息和管理会话，不会补充任何创作或技术指令，也不会提供反馈。你和独立评审 Agent 都不得把各自任务的任何部分委派给其他 Agent 或模型。最终应交付以下五项产物。
 
 | 序号 | 产物 |
 | --- | --- |
@@ -41,9 +41,9 @@ BGM Path: XXX
 | 4 | `final.html` |
 | 5 | `README.md` |
 
-BGM Path: XXX
+工作区位于 XXX，其中只有一份全新的 LibreWolf 和你需要的 BGM。
 
-**BGM 由操作者在本地提供。** 将自己的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，与 `draft.html` 和 `final.html` 同目录。把这个工作区副本的绝对路径填入 `BGM Path:`。两版 HTML 都按相对文件名加载音轨。禁止将音轨嵌入 HTML、脚本、数据 URL 或其他产物，也请勿把音轨提交到 Git 或上传到 Release。
+**BGM 由操作者在本地提供。** 将自己的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，与 `draft.html` 和 `final.html` 同目录。两版 HTML 都按相对文件名加载音轨。禁止将音轨嵌入 HTML、脚本、数据 URL 或其他产物，也请勿把音轨提交到 Git 或上传到 Release。
 
 ## 为什么这样设计
 
