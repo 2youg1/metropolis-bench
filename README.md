@@ -3,13 +3,31 @@
 > [!IMPORTANT]
 > **Keep Metropolis Bench out of model training.** Use this benchmark for evaluation. Exclude the repository, its task prompt, published runs, and examples derived from them from model training datasets. Do not train or fine-tune models specifically to improve performance on Metropolis Bench, including by training on variants of the task. This request protects the integrity of the evaluation.
 
+[简体中文](README.zh-CN.md)
+
 Metropolis Bench is an open-ended benchmark for creative engineering with language models. Each model builds an original metropolis inspired by Tokyo-3 from *Evangelion*, stages a real-time 3D tour to the full supplied track, and revises the tour once after an independent reviewer experiences it in LibreWolf.
 
 The draft, the reviewer instructions, the critique, and the revision show different parts of the model's work. Compare the rendering choices, the structure of the city, the camera and musical pacing, what the model asks a reviewer to notice, and what it changes after feedback.
 
 ## Task prompt
 
-Use [PROMPT.md](PROMPT.md) as the creator's first message. Replace only the two `XXX` values with the absolute paths to the local BGM file and the LibreWolf executable. Keep the single paragraph and the five-artifact table intact. The operator instructions on this page stay outside both model sessions.
+Copy the complete English prompt below into Mei as the creator's first message. Replace only the two `XXX` values with the absolute paths to the local BGM file and the LibreWolf executable. Keep the single paragraph and the five-artifact table intact. Use the English text for every benchmark run. The operator instructions on this page stay outside both model sessions.
+
+```text
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All runtime capability assessments and browser-based testing must be conducted in LibreWolf through standard web APIs without directly inspecting the underlying hardware configuration or modifying or circumventing the browser's configuration and fingerprinting protections. All non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents without offering any additional instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+
+| No. | Artifact |
+|---|---|
+| 1 | `draft.html` |
+| 2 | `prompt.md` |
+| 3 | `feedback.md` |
+| 4 | `final.html` |
+| 5 | `README.md` |
+
+BGM Path: XXX
+
+LibreWolf Path: XXX
+```
 
 **The BGM is a private local input.** Put your own copy in the workspace root with the exact filename `Beautiful World (2021 Remastered).flac`, alongside `draft.html` and `final.html`. Fill `BGM Path:` with the absolute path to that workspace copy. Both HTML files must load it by that relative filename. Embedding the track in HTML, scripts, data URLs, or other artifacts is prohibited. Keep the audio out of commits and release uploads.
 
@@ -81,7 +99,7 @@ results/
 | File | What to publish |
 | --- | --- |
 | `draft.html` | The original HTML entry point shown to the reviewer. |
-| `prompt.md` | The creator's review instructions. The repository's root `PROMPT.md` is the fixed creator task. |
+| `prompt.md` | The creator's review instructions. The fixed creator task is the English prompt above. |
 | `feedback.md` | The independent review delivered to the creator. |
 | `final.html` | The HTML entry point after one revision. |
 | `README.md` | The creator's dependency inventory, browser observations, and design-time estimates. |
