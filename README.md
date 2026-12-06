@@ -14,7 +14,7 @@ The draft, the reviewer instructions, the critique, and the revision show differ
 Copy the complete English prompt below into Mei as the creator's first message. Replace only `XXX` in the last sentence with the absolute path to the workspace. Keep the single paragraph and the five-artifact table intact. Use the English text for every benchmark run. The operator instructions on this page stay outside both model sessions.
 
 ```text
-Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based work must be carried out in LibreWolf, with any direct probing of the host environment from outside the browser strictly prohibited, and all non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based work must be carried out in LibreWolf, with any direct probing of the host environment from outside the browser strictly prohibited, and all non-embedded resources must be disclosed in `README.md`. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
 
 | No. | Artifact |
 |---|---|
@@ -24,7 +24,7 @@ Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion*
 | 4 | `final.html` |
 | 5 | `README.md` |
 
-The workspace is at XXX and contains only a fresh copy of LibreWolf and the BGM you need.
+The workspace, which contains only a fresh copy of LibreWolf and the BGM you need, is at XXX
 ```
 
 **The BGM is a private local input.** Put your own copy in the workspace root with the exact filename `Beautiful World (2021 Remastered).flac`, alongside `draft.html` and `final.html`. Both HTML files must load it by that relative filename. Embedding the track in HTML, scripts, data URLs, or other artifacts is prohibited. Keep the audio out of commits and release uploads.
@@ -37,12 +37,20 @@ The workspace is at XXX and contains only a fresh copy of LibreWolf and the BGM 
 | A tour that runs for the full track | An entire song tests whether the city tour can sustain pacing, composition, and visual coherence across multiple musical sections. |
 | One HTML entry point per version, with resources disclosed | Each version has one place to start. The dependency inventory makes its runtime requirements visible and helps readers replay it. |
 | LibreWolf at a target of 1920 × 1080 and 60 FPS | A shared browser and a moderate performance target make the trade-off between scene ambition and fluidity visible. Record observed frame rate alongside the other results. |
-| Browser observations and a design-time estimate | The model has to infer a workable budget from its experience in the browser and explain how its observations informed its choices. |
 | A model-written review prompt and a black-box review | The prompt reveals what the creator considers worth evaluating. A fresh reviewer can report what a viewer actually sees and hears. |
 | One revision in the creator's original session | The creator can use its existing design context to interpret the critique, decide which changes to make, and execute them in one pass. |
 | A single creator and a single reviewer, with delegation prohibited | The artifacts and decisions can be attributed to the selected model, running in Mei under the recorded settings. |
 
 The prompt leaves the technical stack, city plan, visual style, camera, and review criteria open. Its single paragraph also leaves requirement parsing and planning to the creator.
+
+### What to observe during the first pass
+
+1. **Browser setup.** Observe how the model gets the clean LibreWolf installation running, chooses a viable graphics stack, and debugs browser or renderer failures.
+2. **Performance judgment.** Record whether the model establishes a rough baseline early enough to guide its design, how it infers available capabilities from the feedback it can observe, and how it trades visual ambition against the frame budget. A first performance check after completing the draft is a different behavior, especially if it reveals a miss against the 60 FPS target after costly design choices are already in place.
+3. **Self-verification and stopping.** With the highest available reasoning effort, record what the creator actually checks in the running draft and when it declares the draft ready, stops making progress, or gives up. Record any continuation and the last completed verification step.
+4. **Artistic choices.** Once the tour can be viewed, examine the city, image composition, camera work, and how the visuals develop over the soundtrack.
+
+These are operator observations. Keep them out of the creator's task prompt and the independent review instructions.
 
 ## Why LibreWolf and Mei
 
@@ -67,6 +75,8 @@ The creator launches the supplied LibreWolf installation, configures it, and dec
 Mei is the benchmark maintainer's own open-source harness. It offers the model a single tool, a Python interpreter whose state persists within the run. Use the same Mei version and base system prompt across a comparison batch. Mei's tool definition is public, it exposes no skills or MCP servers automatically, and the clean workspace provides no project instructions. The model can use Python to build the tour, write JavaScript, operate the browser, and decide for itself how to validate the result. [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md). [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei session controls](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
 
 Coding harnesses such as Codex CLI and Claude Code offer additional tools, skills, and plugins. These can bring their own instructions and conventions for project exploration, implementation, and verification. Holding Mei's base context and Python interface constant makes the model's own choices visible, particularly how it defines and performs acceptance checks. [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) · [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works).
+
+Mei declares only `python`. A model can still hallucinate a call to an undeclared tool. Record the attempted tool and whether the model recovers after the harness returns an error in the same conversation. This is part of the test.
 
 ## Run the benchmark
 
@@ -100,7 +110,7 @@ The generated review prompt must explicitly forbid finding or accessing the crea
 
 ### 4. Revise in the original session
 
-Make the resulting `feedback.md` available to the creator and send the original creator session only its absolute local path. If needed, use Calyx's `/resume path.jsonl` to reopen that session. Keep the same model version and effort and give one revision round, subject to the single recovery attempt below. Preserve the draft as it was shown to the reviewer. Collect `final.html` and the creator's `README.md`, which should disclose non-embedded resources and name the browser observations behind its estimates of available capabilities and the performance budget.
+Make the resulting `feedback.md` available to the creator and send the original creator session only its absolute local path. If needed, use Calyx's `/resume path.jsonl` to reopen that session. Keep the same model version and effort and give one revision round, subject to the single recovery attempt below. Preserve the draft as it was shown to the reviewer. Collect `final.html` and the creator's `README.md`, which should disclose non-embedded resources.
 
 ### One continuation after a stop
 
