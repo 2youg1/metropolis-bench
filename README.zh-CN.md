@@ -68,6 +68,16 @@ LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹�
 
 原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。记录每次使用的浏览器版本和配置，便于比较这些差异。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
 
+#### 浏览器配置也是测试项
+
+创作者需要自行启动工作区内的 LibreWolf，找出实际可以用的图形接口，并验证作品能在它选定的配置下运行。Agent 运行期间，操作者只观察。配置浏览器、处理权限、排查故障和恢复运行由 Agent 完成。记录它有没有启动 LibreWolf、成功取得了哪些图形上下文或设备，以及原方案不可用时如何调整。其他渲染方案只要实现了实时 3D，也能满足任务要求。
+
+| 浏览器能力 | 对作品和渲染库的影响 |
+| --- | --- |
+| Canvas 2D 绘制和像素读回 | 画面可能正常绘制，但 RFP 会限制或改变读回的像素。p5.js 的 2D 画布可以继续绘制，依赖 `loadPixels()` 获取精确像素值的效果则可能受影响。 [LibreWolf Canvas 权限](https://librewolf.net/docs/faq/#should-i-allow-canvas-access-how-do-i-do-it) · [p5.js 像素读取](https://p5js.org/reference/p5/loadPixels/)。 |
+| WebGL 上下文创建 | 本地页面缺少权限时，可能无法创建上下文。从 r163 起，Three.js 的 `WebGLRenderer` 要求 WebGL 2。Babylon.js 的 WebGL 引擎在支持时可回退到 WebGL 1，但部分功能会缺失。两版 WebGL 都不可用时，这两条渲染路径均无法启动。 [LibreWolf WebGL 权限](https://librewolf.net/docs/settings/#enable-webgl) · [Three.js WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html) · [Babylon.js WebGL 支持](https://doc.babylonjs.com/setup/support/webGL2/)。 |
+| WebGPU 接口与设备创建 | WebGPU 被关闭，或者页面拿不到 adapter 和 device 时，WebGPU 后端会无法启动。Three.js 的 `WebGPURenderer` 可以回退到可用的 WebGL 2。Babylon.js 应用在 `WebGPUEngine` 不可用时可以改用 WebGL 引擎。 [MDN 的 WebGPU adapter 文档](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) · [Three.js WebGPU 后端](https://threejs.org/manual/pages/webgpurenderer) · [Babylon.js WebGPU 支持](https://doc.babylonjs.com/setup/support/webGPU/)。 |
+
 ### 为什么用 Mei
 
 Mei 是基准作者自行开发的开源 Agent 运行框架。它只给模型提供一个工具，即在单次运行中保持状态的 Python 解释器。模型可以用它读写文件、调用已安装的工具、查看截图。Mei 公开系统提示词和工具定义，方便操作者核对模型收到了什么，并在同一批测试中固定版本。不同模型可以通过 Magpie 接入同一套框架，操作者能在 Calyx 核对实际模型和推理强度。开启独立评审会话和恢复创作者原会话也直接对应本基准的两次交接。 [Mei 系统提示词与工具定义](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei 会话操作](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
