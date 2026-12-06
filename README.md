@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Keep Metropolis Bench out of model training.** Use this benchmark for evaluation. Exclude the repository, its task prompt, published runs, and examples derived from them from model training datasets. Do not train or fine-tune models specifically to improve performance on Metropolis Bench, including by training on variants of the task. This request protects the integrity of the evaluation.
 
-[简体中文](README.zh-CN.md) · [First run? Give the instructions to an assistant](#run-this-benchmark-with-an-operator-assistant)
+[简体中文](README.zh-CN.md) · [First run? Give the instructions to an assistant](#run-this-benchmark-with-an-operator-assistant) · [Benchmark runs](#benchmark-runs)
 
 Metropolis Bench is an open-ended benchmark for creative engineering with language models. Each model builds an original metropolis inspired by Tokyo-3 from *Evangelion*, stages a real-time 3D tour to the full supplied track, and revises the tour once after an independent reviewer experiences it in LibreWolf.
 
@@ -195,7 +195,7 @@ For instance, a reviewer can identify a reproducible obstruction that remains in
 
 ## Results
 
-No results are currently indexed. The submitter hosts the artifacts in their **own results repository**. After all three stages, the user or a separate publishing session creates or updates that repository. Submit a PR to this benchmark adding one short index entry at `results/<model-version>-<effort>-<run-id>.md`. Put the results repository URL and commit-pinned links for the draft, review and final in both the entry and the PR body. The indexed repository and commits must be accessible to readers. Local-only runs end with the local records.
+The submitter hosts the artifacts in their **own results repository**. When the run ends, the user or a separate publishing session puts the operator record there with links to the original draft, review and final commits. If a run stops early, record where it stopped and link the available public commits. To submit a run, open a PR that appends one row to the [table at the end of this README](#benchmark-runs). Local-only runs can end with the local record.
 
 | File | What to publish |
 | --- | --- |
@@ -261,11 +261,20 @@ Give this README and the message below to a separate assistant that can use a te
 Run Metropolis Bench as the operator using one recorded revision of this README. Ask me for the following together and skip anything I already supplied.
 1. The parent directory where you should create the run.
 2. The path to my local FLAC.
-3. Whether I authorize creating a GitHub results repository, uploading the audited results and opening the link PR. If I decline, complete the local run.
+3. Whether I authorize creating a GitHub results repository, uploading the audited results and opening a PR that adds one row to the benchmark's results table. If I decline, complete the local run.
 
 Set up the documented tools and graphical workspaces yourself within existing permissions. Use the selected Magpie route, existing spending limits and highest available reasoning effort. If a required route or runtime is unavailable after setup, tell me the specific blocker. A missing GitHub sign-in affects only publication. Keep credentials out of the evaluated workspaces.
 
 Prepare two isolated, identical starting workspaces as specified. Run the fixed English creator prompt in Mei. Preserve the draft and its commit ID, confirm the creator's preview services are stopped, then close and retain its full session. Copy only the committed draft.html and prompt.md into the clean reviewer workspace. Send exactly the reviewer-local prompt.md path and draft.html path on two lines. Collect the reviewer's own feedback.md and commit ID. Return only that file to the creator workspace. Resume the original creator from its complete log and send only the feedback path. Collect the creator's final commit. Manage only documented technical interruptions under the Continue rule. Do not create, repair, critique or complete either agent's work or commits for it.
 
-Verify the three commits, record evidence and API cost, replay the frozen work, and mark unavailable measurements or variants as untested. Audit every history that would be uploaded. With permission, start a fresh publishing session to create the results repository, upload the qualifying histories and submit the link PR, or prepare them for me to publish manually. Return the local record, stage IDs and any published links, or the exact stage and reason the run stopped.
+Verify the three commits, record evidence and API cost, replay the frozen work, and mark unavailable measurements or variants as untested. Audit every history that would be uploaded. With permission, start a fresh publishing session to create the results repository, upload the qualifying histories and add the run's row to the main README in a PR, or prepare the materials for me to publish manually. Return the local record, stage IDs and any published links, or the exact stage and reason the run stopped.
 ```
+
+## Benchmark runs
+
+Each results PR appends one row for one run. Use the start date (`YYYY-MM-DD`), the provider used for the run, the exact model ID or version, and the recorded reasoning effort (e.g. `high` or `xhigh`). Give the observed outcome. If the run stopped early, include the stage and reason.
+
+Link the draft and final HTML separately at their original stage commits. If either is unavailable, say why in that cell. In **Results repository**, use the run ID to link to the commit-pinned operator record. **Total API cost** covers all requests billed for drafting, review and revision, including billable retries. Give the amount and currency, marking it as estimated or billed. If the total is incomplete, label the known amount `partial` or write `unknown` when no amount is available.
+
+| Test date | Provider | Model | Effort | Run outcome | Draft / Final | Results repository | Total API cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
