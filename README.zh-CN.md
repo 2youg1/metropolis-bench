@@ -124,11 +124,7 @@ bun install --global @sprawling/mei@latest
 
 ## 结果目录
 
-| 测试 | 推理强度 | 结果 | API 成本估算 |
-| --- | --- | --- | --- |
-| [DeepSeek V4.1 Flash · 2026-12-07 · 第 01 次](results/deepseek-v4.1-flash-max-20261207-01/run.md) | Max | 初稿阶段的环境配置中调用了不受支持的工具，Mei 退出 | $0.037950120 |
-
-每次公开测试放在 `results/<model-version>-<effort>-<run-id>/` 下，以运行 ID 区分重复测试。中止的运行也可以发布操作者记录，注明完成到哪一步，并报告可核对的用量。
+目前没有公开测试结果。每次公开测试放在 `results/<model-version>-<effort>-<run-id>/` 下，以运行 ID 区分重复测试。
 
 ```text
 results/
