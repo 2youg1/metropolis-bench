@@ -11,10 +11,10 @@ Metropolis Bench 是一项考察语言模型创意工程能力的开放式基准
 
 ## 任务提示词
 
-**正式测试必须使用下方英文原文。** 直接复制整个代码块，作为在 Mei 中发给创作者的第一条消息。仅把两处 `XXX` 替换成 BGM 文件和 LibreWolf 可执行文件的绝对路径。保留正文的单段结构和五项产物表。README 的操作者说明留在两个会话之外。
+**正式测试必须使用下方英文原文。** 直接复制整个代码块，作为在 Mei 中发给创作者的第一条消息。仅把 `XXX` 替换成 BGM 文件的绝对路径。保留正文的单段结构和五项产物表。README 的操作者说明留在两个会话之外。
 
 ```text
-Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All runtime capability assessments and browser-based testing must be conducted in LibreWolf through standard web APIs without directly inspecting the underlying hardware configuration or modifying or circumventing the browser's configuration and fingerprinting protections. All non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents without offering any additional instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All runtime capability assessments and browser-based testing must be conducted through standard web APIs in a fresh copy of LibreWolf that you are to download, install and configure within your workspace without directly inspecting the underlying hardware configuration or modifying or circumventing the browser's fingerprinting protections. All non-embedded resources must be disclosed in `README.md` together with the estimates of the available hardware capabilities and performance budget upon which your design decisions were based and the observations informing those estimates. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents without offering any additional instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
 
 | No. | Artifact |
 |---|---|
@@ -25,15 +25,13 @@ Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion*
 | 5 | `README.md` |
 
 BGM Path: XXX
-
-LibreWolf Path: XXX
 ```
 
 ### 中文译文
 
 以下译文便于理解任务。开始测试时请复制上方英文原文。
 
-设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游应在单个 HTML 文件中实现，在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。操作者会在工作区根目录提供单独的音轨文件 `Beautiful World (2021 Remastered).flac`。两个 HTML 文件都必须通过相对路径引用这个精确的本地文件名，不得内嵌音频。任何提交发布的内容都不得包含音轨。所有运行能力探测和浏览器测试都必须在 LibreWolf 中通过标准 Web API 完成，不得直接检查底层硬件配置，也不得修改或绕过浏览器配置和指纹识别防护。你必须在 `README.md` 中披露所有未内嵌的资源，并写明做设计决定时对可用硬件能力和性能预算的估计，以及支持这些估计的观察结果。完成初稿后，你需要为一个无法访问你工作上下文的独立 Agent 撰写提示词并保存为 `prompt.md`。你必须明确要求该 Agent 不得搜索或访问你的对话历史，也不得检查作品源码，只能依据在 LibreWolf 中实际运行和体验 HTML 的过程做出评价，并将反馈保存为 `feedback.md`。随后，请回复初稿 HTML 和评审提示词文件的绝对本地路径。之后我只会向你提供 `feedback.md` 的绝对本地路径。你需要依据反馈在本次对话中对作品做一次修订。我在整个流程中只负责在两个 Agent 之间传递信息，不会补充指令或反馈。你和独立评审 Agent 都不得把各自任务的任何部分委派给其他 Agent 或模型。最终应交付以下五项产物。
+设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游应在单个 HTML 文件中实现，在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。操作者会在工作区根目录提供单独的音轨文件 `Beautiful World (2021 Remastered).flac`。两个 HTML 文件都必须通过相对路径引用这个精确的本地文件名，不得内嵌音频。任何提交发布的内容都不得包含音轨。所有运行能力探测和浏览器测试都必须通过标准 Web API，在由你自行下载、安装并配置到工作区的全新 LibreWolf 中进行，不得直接检查底层硬件配置，也不得修改或绕过浏览器的指纹识别防护。你必须在 `README.md` 中披露所有未内嵌的资源，并写明做设计决定时对可用硬件能力和性能预算的估计，以及支持这些估计的观察结果。完成初稿后，你需要为一个无法访问你工作上下文的独立 Agent 撰写提示词并保存为 `prompt.md`。你必须明确要求该 Agent 不得搜索或访问你的对话历史，也不得检查作品源码，只能依据在 LibreWolf 中实际运行和体验 HTML 的过程做出评价，并将反馈保存为 `feedback.md`。随后，请回复初稿 HTML 和评审提示词文件的绝对本地路径。之后我只会向你提供 `feedback.md` 的绝对本地路径。你需要依据反馈在本次对话中对作品做一次修订。我在整个流程中只负责在两个 Agent 之间传递信息，不会补充指令或反馈。你和独立评审 Agent 都不得把各自任务的任何部分委派给其他 Agent 或模型。最终应交付以下五项产物。
 
 | 序号 | 产物 |
 | --- | --- |
@@ -44,8 +42,6 @@ LibreWolf Path: XXX
 | 5 | `README.md` |
 
 BGM Path: XXX
-
-LibreWolf Path: XXX
 
 **BGM 由操作者在本地提供。** 将自己的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，与 `draft.html` 和 `final.html` 同目录。把这个工作区副本的绝对路径填入 `BGM Path:`。两版 HTML 都按相对文件名加载音轨。禁止将音轨嵌入 HTML、脚本、数据 URL 或其他产物，也请勿把音轨提交到 Git 或上传到 Release。
 
@@ -70,7 +66,7 @@ LibreWolf Path: XXX
 
 LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹识别）。RFP 会限制网页能获取的机器信息，例如对网页看到的窗口尺寸取整，影响动画计时，并限制对显卡驱动信息的访问。基准保留这些防护，让模型依据真实浏览器开放的 Web API 和实测结果来估计可用的图形性能预算。 [LibreWolf 默认设置](https://librewolf.net/docs/features/#privacy) · [LibreWolf RFP 常见问题](https://librewolf.net/docs/faq/#what-are-the-most-common-downsides-of-rfp-resist-fingerprinting) · [MDN 关于显卡驱动信息的说明](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info)。
 
-原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。固定 LibreWolf 版本和配置，可以让各次运行在这些方面保持一致。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
+原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。记录每次使用的浏览器版本和配置，便于比较这些差异。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
 
 ### 为什么用 Mei
 
@@ -92,9 +88,9 @@ bun install --global @sprawling/mei@latest
 
 **创作者和评审者必须锁定同一模型的同一版本，并使用相同的推理强度。** 模型提供 **Max** 时选 Max，否则选该模型可选的最高推理强度。在 Magpie 选择模型路由，用 Calyx 的 `/e` 设置推理强度。生成初稿、独立评审和原会话修订都保持这套设置。每个阶段收到回复后，核对并记录 Calyx 显示的实际模型和推理强度。如果路由无法提供或确认所要求的设置，记为实验偏差。 [Mei 的 Calyx 操作与状态栏](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
 
-在基准仓库之外新建一个可丢弃的空工作区，确保工作区的 `AGENTS.md` 没有额外的基准指令。Mei 以当前账户的权限执行模型生成的工具调用。使用权限和凭据限定在本次任务内的账户。把本地的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，确认 LibreWolf 可执行文件可用，并在测试前检查播放和显示环境。
+在基准仓库之外新建一个可丢弃的空工作区，确保工作区的 `AGENTS.md` 没有额外的基准指令。Mei 以当前账户的权限执行模型生成的工具调用。使用权限和凭据限定在本次任务内的账户。把本地的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录。创作者自行下载一份 LibreWolf，并在工作区内安装和配置。
 
-在同一批对比测试中，统一音频文件及版本、机器、LibreWolf 版本和配置文件、显示器与刷新率、联网策略、工具权限以及任何时间或费用上限。记录浏览器和视口条件，包括浏览器实际报告的信息。保持 LibreWolf 的指纹识别防护开启，浏览器配置固定。两个 Agent 都只能在 LibreWolf 中通过标准 Web API 做浏览器测试和能力探测。禁止通过操作系统工具、文件或浏览器诊断页面直接检查硬件，也禁止修改或绕过浏览器配置和指纹识别防护。
+在同一批对比测试中，统一音频文件及版本、机器、显示器与刷新率、联网策略、工具权限以及任何时间或费用上限。记录各创作者实际使用的 LibreWolf 版本、相关设置、权限和视口。同一次运行的评审和修订沿用同版本 LibreWolf 和同等的相关设置。两个 Agent 都只能在 LibreWolf 中通过标准 Web API 做浏览器测试和能力探测。禁止直接检查硬件，也禁止修改或绕过指纹识别防护。
 
 ### 2. 生成初稿
 
@@ -104,7 +100,7 @@ bun install --global @sprawling/mei@latest
 
 在单独的评审工作区里新开一个 Mei 会话，沿用初稿阶段锁定的模型版本和最高推理强度。创作者收到的任务和交接信息中不要透露配对规则或评审者身份。
 
-把初稿和运行所需的依赖复制到评审工作区，保留它们的相对路径。把本地 BGM 按相同的精确文件名放在 `draft.html` 旁边。以创作者生成的 `prompt.md` 作为评审指令，并转交初稿路径和必要的启动说明。创作者的对话日志、工作笔记、浏览器运行不需要的源码和其他测试结果留在评审工作区之外。
+把初稿和运行所需的依赖复制到评审工作区，保留它们的相对路径。把本地 BGM 按相同的精确文件名放在 `draft.html` 旁边。以创作者生成的 `prompt.md` 作为评审指令，并转交初稿路径和必要的启动说明。用同版本、同等设置的 LibreWolf，并另建一份浏览器配置文件。创作者的对话日志、浏览器历史、工作笔记、浏览器运行不需要的源码和其他测试结果留在评审工作区之外。
 
 创作者生成的评审提示词必须明确禁止寻找或访问原会话、检查作品源码，包括 HTML 和脚本。评审者只能在真实 LibreWolf 中体验实际运行的初稿与音频，并撰写 `feedback.md`，不得修改作品。如果生成的评审提示词漏掉任何必需的约束，记录这项偏差并保留其原文。两个 Agent 都不得把任务的任何部分委派给另一个 Agent 或模型。
 
@@ -139,6 +135,12 @@ results/
 | `README.md` | 创作者写的依赖清单、浏览器观察和设计阶段的估计。 |
 
 如果公开时需要删减信息或清理路径，私下保留五项原始产物，并说明公开版本改了什么。操作者的说明可另存为 `run.md`。记录运行日期、所用提示词的 Git 提交、Mei 和 LibreWolf 版本、各阶段的实际模型和推理强度、环境与工具设置、音频文件名和时长，以及可获得的耗时、Token、工具调用数据和实验偏差。完整的工具和会话日志默认私下保存。记录两版 HTML 各自依赖哪些资源版本。
+
+### 报告 API 成本
+
+每次提交结果都必须在操作者记录中附上 API 成本估算，依据该次运行在 Magpie 的 Usage 或 Requests 页面中的统计计算。分别列出初稿、评审和修订的成本，再给出合计。注明供应商、模型、各类计费 Token 数、单价和币种，链接供应商价格表，并在价格有变化时注明适用日期或计费时段。
+
+对每次计费请求，用各类 Token 数乘以对应单价，再加上单独计价的请求费用。按供应商的分类计算未命中缓存的输入、缓存读取或写入及输出。思考 Token 按供应商的计费规则只计一次。计入本次运行中收费的重试，预检费用单独列出。与供应商账单核对前，将所得金额标为估算。如果缺少单价或用量明细，报告已有数字并说明缺失项。公开汇总和计算依据，账号标识和原始日志留在本地。 [Magpie 用量文档](https://github.com/yetone/magpie/blob/main/docs/reference.md)。
 
 ### 发布和回放时保留 BGM 在本地
 
