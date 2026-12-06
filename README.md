@@ -3,18 +3,21 @@
 > [!IMPORTANT]
 > **Keep Metropolis Bench out of model training.** Use this benchmark for evaluation. Exclude the repository, its task prompt, published runs, and examples derived from them from model training datasets. Do not train or fine-tune models specifically to improve performance on Metropolis Bench, including by training on variants of the task. This request protects the integrity of the evaluation.
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [First run? Give the instructions to an assistant](#run-this-benchmark-with-an-operator-assistant)
 
 Metropolis Bench is an open-ended benchmark for creative engineering with language models. Each model builds an original metropolis inspired by Tokyo-3 from *Evangelion*, stages a real-time 3D tour to the full supplied track, and revises the tour once after an independent reviewer experiences it in LibreWolf.
 
-The draft, the reviewer instructions, the critique, and the revision show different parts of the model's work. Compare the rendering choices, the structure of the city, the camera and musical pacing, what the model asks a reviewer to notice, and what it changes after feedback.
+A complete submission preserves both HTML files. They answer different questions about the same work.
+
+- **0 → 1, from a clean workspace to the draft.** The creator knows another agent will review the tour. Before it receives any critique, it chooses a stack, debugs the city in LibreWolf, decides what to check and delivers the version it considers ready. `draft.html` preserves that decision. Its `prompt.md` shows what it wants someone else to investigate.
+- **1 → 2, from that draft to the revision.** The reviewer's actions and `feedback.md` show what a fresh session discovered. Comparing `final.html` with the exact draft lets readers trace an identified problem, a new design decision or a repair to its visible or audible consequences. A small, precise change and a large rewrite can both be examined this way.
 
 ## Task prompt
 
 Copy the complete English prompt below into Mei as the creator's first message. Replace only `XXX` in the last sentence with the absolute path to the workspace. Keep the single paragraph and the five-artifact table intact. Use the English text for every benchmark run. The operator instructions on this page stay outside both model sessions.
 
 ```text
-Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based work must be carried out in LibreWolf, with any direct probing of the host environment from outside the browser strictly prohibited, and all non-embedded resources must be disclosed in `README.md`. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack, targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The creator and reviewer have separate workspaces initially containing identical copies of a fresh LibreWolf and the local soundtrack named `Beautiful World (2021 Remastered).flac`. Deliver each version as a single runnable HTML file. Both HTML files must load that exact relative filename without embedding the audio. External dependencies are allowed and all non-embedded resources must be disclosed in `README.md`. Keep the soundtrack out of Git and anything published. Make local commits only. Publication is handled separately. Carry out all browser work in LibreWolf and do not probe the host from outside the browser. When the draft is ready, stop any local preview services you started. I will transfer only `draft.html` and `prompt.md` to the reviewer workspace. Write `prompt.md` for the independent reviewer, who must set up its own LibreWolf. Explicitly instruct it to work without delegation, read no files outside its workspace, and avoid probing the host from outside LibreWolf. It must never seek your conversation or inspect the source of the work, including the HTML and scripts inside its workspace, and must base its critique solely on experiencing the running draft in LibreWolf. Have it write `feedback.md`, commit it locally in its own workspace and report its absolute path and full Git commit ID. Make a local Git commit containing `draft.html` and `prompt.md` and report both absolute paths and the full commit ID. I will later send only the absolute path of the unedited `feedback.md` to your original conversation for one revision. Commit `final.html`, `README.md` and the unedited `feedback.md` locally on top of the draft history and report the full commit ID. I will only relay the prescribed material and manage the sessions, without creative or technical guidance. Neither you nor the independent reviewer may delegate any part of the task to another agent or model. The final deliverables shall consist of the following five artifacts:
 
 | No. | Artifact |
 |---|---|
@@ -29,19 +32,21 @@ The workspace, which contains only a fresh copy of LibreWolf and the BGM you nee
 
 **The BGM is a private local input.** Put your own copy in the workspace root with the exact filename `Beautiful World (2021 Remastered).flac`, alongside `draft.html` and `final.html`. Both HTML files must load it by that relative filename. Embedding the track in HTML, scripts, data URLs, or other artifacts is prohibited. Keep the audio out of commits and release uploads.
 
+The maintainer's reference file is stereo, 96 kHz, 24-bit and 317.4 seconds long. Its file SHA-256 is `89882322caf2fff359416103925ae147f7e2b823e2a480e0d11de683238ed104`. Other submitters may use their own FLAC of the same track under the specified name. Record the file hash, duration, sample rate, channel count and release information when known. The hash identifies the exact bytes. Different tags alone can change it. For a matched model comparison use the same bytes across all primary runs and both roles.
+
 ## Why the task is written this way
 
 | Prompt choice | What it lets us observe |
 | --- | --- |
 | An original city inspired by Tokyo-3 | A common point of reference leaves room for different approaches to urban scale, infrastructure, atmosphere, and spatial storytelling. |
 | A tour that runs for the full track | An entire song tests whether the city tour can sustain pacing, composition, and visual coherence across multiple musical sections. |
-| One HTML entry point per version, with resources disclosed | Each version has one place to start. The dependency inventory makes its runtime requirements visible and helps readers replay it. |
+| One runnable HTML file per version, with external dependencies allowed | With its declared dependencies available, each submitted HTML opens in LibreWolf using the recorded launch method. The recipient can replay the exact artifact without building it from a source project. |
 | LibreWolf at a target of 1920 × 1080 and 60 FPS | A shared browser and a moderate performance target make the trade-off between scene ambition and fluidity visible. Record observed frame rate alongside the other results. |
-| A model-written review prompt and a black-box review | The prompt reveals what the creator considers worth evaluating. A fresh reviewer can report what a viewer actually sees and hears. |
+| A model-written review prompt and a black-box review | The handoff shows what the creator considers worth evaluating. The critique shows what a fresh session picked up from the handoff and from playback. |
 | One revision in the creator's original session | The creator can use its existing design context to interpret the critique, decide which changes to make, and execute them in one pass. |
 | A single creator and a single reviewer, with delegation prohibited | The artifacts and decisions can be attributed to the selected model, running in Mei under the recorded settings. |
 
-The prompt leaves the technical stack, city plan, visual style, camera, and review criteria open. Its single paragraph also leaves requirement parsing and planning to the creator.
+The prompt invites an ambitious work and leaves the technical stack, city plan, visual style, camera and review criteria open. The creator decides how the city responds to the music, what would count as evidence that the tour works, and when to hand it over. The single paragraph also leaves requirement parsing and planning to the creator.
 
 ### What to observe during the first pass
 
@@ -51,6 +56,18 @@ The prompt leaves the technical stack, city plan, visual style, camera, and revi
 4. **Artistic choices.** Once the tour can be viewed, examine the city, image composition, camera work, and how the visuals develop over the soundtrack.
 
 These are operator observations. Keep them out of the creator's task prompt and the independent review instructions.
+
+The brief deliberately leaves “good enough” to the creator. For a choice the user left open, such as how the viewer will find their way through the city, record what the creator assumed or asked about, how it proceeded, and which landmarks are visible in the resulting shot.
+
+### How the creator tests its own work
+
+Follow a consequential check from the creator's tool log into the running draft. Across runs, apply the same selection rule. For example, examine the first substantive check, the last check before handoff, and what the creator did about any major problem the operator later reproduced. Record a missing check as such. Use the same questions for a screenshot, a browser interaction, or a probe the creator wrote.
+
+1. **Why this test?** What uncertainty did the creator try to resolve? What did the probe measure, or which part of the tour did the interaction exercise? If the creator gave its reason, attribute it. An unstated reason can be recorded as unknown.
+2. **What did the creator learn?** Identify the signal it received, the details it mentioned or acted on, and the inference it drew. Check that inference against replay. Distinguish a check absent from the log, a probe that returned inconclusive data, and a signal that appeared in the output but received no recorded follow-up.
+3. **What followed?** Trace the edit, further test, or decision to stop. For an edit, compare the same passage before and after if evidence for both survives. Record whether the change resolved the problem, introduced another, or left the outcome uncertain. For repeated work, identify any new information or improvement, including stretches where neither was observed. Report the phase's elapsed time, token use and API cost alongside that result.
+
+A screenshot can establish that a tower obscures a landmark at a given instant. To examine how a shot relates to the music, evidence needs a time axis. For example, a creator might write a probe to locate a musical event in the waveform, establish where a sung phrase begins, and compare those times with a camera change in actual playback. If it adjusts the shot, the same passage in both versions can show how the offset changed. Record the evidence the creator actually obtained and how it used it. These examples belong to the operator. Neither session receives a cue sheet, an alignment procedure or a list of shots to check from the operator.
 
 ## Why LibreWolf and Mei
 
@@ -62,7 +79,7 @@ Stock Firefox offers RFP through its advanced settings. LibreWolf provides the i
 
 #### Browser setup is part of the test
 
-The creator launches the supplied LibreWolf installation, configures it, and decides how to validate the tour and respond to what it observes. The operator observes during agent turns and records the browser settings and checks the creator actually used. The API examples below describe what might matter to the operator.
+Getting a chosen stack to run in the supplied LibreWolf is itself an engineering task. The creator must launch the browser, diagnose the behavior it encounters, and decide whether to configure, fix or replace its rendering approach. If it cannot get past a renderer or browser configuration problem, record the failure at that stage. The operator leaves the diagnosis to the creator. The API examples below are for interpreting the run afterward.
 
 | Browser capability | Effect on the tour and its libraries |
 | --- | --- |
@@ -72,13 +89,23 @@ The creator launches the supplied LibreWolf installation, configures it, and dec
 
 ### Why Mei
 
-Mei is the benchmark maintainer's own open-source harness. It offers the model a single tool, a Python interpreter whose state persists within the run. Use the same Mei version and base system prompt across a comparison batch. Mei's tool definition is public, it exposes no skills or MCP servers automatically, and the clean workspace provides no project instructions. The model can use Python to build the tour, write JavaScript, operate the browser, and decide for itself how to validate the result. [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md). [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei session controls](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
+Mei is the benchmark maintainer's own open-source harness. It offers the model a single tool, a Python interpreter whose state persists within the run. Use the same Mei version and base system prompt across a comparison batch. Mei's tool definition is public, it exposes no skills or MCP servers automatically, and the clean workspace provides no project instructions. The model can use Python to build the tour, write JavaScript, operate the browser, and decide for itself how to validate the result. [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei session controls](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
 
 Coding harnesses such as Codex CLI and Claude Code offer additional tools, skills, and plugins. These can bring their own instructions and conventions for project exploration, implementation, and verification. Holding Mei's base context and Python interface constant makes the model's own choices visible, particularly how it defines and performs acceptance checks. [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) · [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works).
 
 Mei declares only `python`. A model can still hallucinate a call to an undeclared tool. Record the attempted tool and whether the model recovers after the harness returns an error in the same conversation. This is part of the test.
 
 ## Run the benchmark
+
+### Messages the operator may send
+
+| Session and stage | Exact input |
+| --- | --- |
+| Creator, initial task | The complete English prompt above as one message. Replace only `XXX` with the absolute workspace path. |
+| Fresh reviewer | Exactly two lines, each an absolute path in the reviewer workspace. First `prompt.md`, then `draft.html`. No headings or pasted file contents. |
+| Original creator, revision | Only the absolute path of the reviewer's unedited `feedback.md`. |
+
+Use neutral paths. The creator's `prompt.md` carries the review instructions and workspace and source-reading restrictions. Keep operator observations, preferences, prior entries and follow-up questions out of both sessions. The only additional user message permitted is the exact word `Continue` under the technical recovery rule below. Keep the actual inputs in the private run record. A run with other operator input is invalid.
 
 ### 1. Set up Mei and the browser
 
@@ -92,57 +119,113 @@ Open a new terminal and run `mei` from the run workspace to enter Calyx, the int
 
 **Lock the creator and reviewer to the exact same model version and the same reasoning effort.** Select **Max** if the model offers it. Otherwise select the highest effort available for that model. Use Magpie to select the route and Calyx's `/e` command to set the effort. Keep those settings for the draft, independent review, and revision. Check and record the confirmed model and effort in Calyx after the response in each phase. If a route cannot supply or confirm the required settings, record the deviation. [Mei's Calyx controls and status line](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
 
-Run inside a disposable sandbox with at least **4 vCPUs and 8 GB of RAM** and a graphical environment for LibreWolf. At the start of each creator run, the workspace root must contain exactly two entries, the operator's `Beautiful World (2021 Remastered).flac` and a `LibreWolf/` directory containing an already extracted official portable build. Use the browser as freshly downloaded, with its default settings and no prior profile state, overrides, or extra extensions. Keep a pristine backup outside the workspace and restore a fresh copy for each run. Keep all other files out of the workspace at startup, including `AGENTS.md`, probe scripts, logs, run artifacts, and hidden configuration. [Official LibreWolf portable builds](https://librewolf.net/installation/windows/#portable-version).
+Before creation, prepare separate creator and reviewer workspaces from one pristine baseline. Each root contains exactly two entries, the same byte-for-byte local FLAC and its own extracted `LibreWolf/` directory from the same official portable build. Start both browsers at shipping defaults, with no prior profile, extensions or overrides. Keep the benchmark checkout, Git repositories, `AGENTS.md`, operator notes and logs out of these starting directories. Provide Git in both sandboxes with a neutral author identity and consistent line-ending settings for local commits. Keep GitHub credentials outside both roles. [Official LibreWolf portable builds](https://librewolf.net/installation/windows/#portable-version).
 
-Across matched runs, use the same audio, sandbox resource allocation, browser build and starting defaults, display and refresh rate, network policy, tool access, and any time or spend limits. Record the sandbox allocation outside the task and log the settings and viewport actually used. Keep the settings relevant to playback equivalent for review and revision. Probing the host environment from outside LibreWolf is prohibited. The choice of browser settings and validation method belongs to the agent.
+Use disposable graphical sandboxes with at least **4 vCPUs and 8 GB of RAM**. Isolate the roles' work files, profiles, caches, session history and local preview services. Give the reviewer access to its own work area and the installed runtime it needs. Reviewer-directed file reads must stay inside its workspace. Normal OS and browser loading of runtime files is part of launching those programs. Mei runs Python with its account's permissions, so enforce separation with the sandbox or account and audit the tool log. Match the resource allocation, display and refresh rate, network policy, tool access and time or spend limits across a comparison. Record each role's actual browser settings and viewport. The reviewer starts from the pristine copy and configures it independently. [Mei execution permissions](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17).
 
 ### 2. Generate the draft
 
-Start a fresh creator session in Mei. Paste the filled-in task prompt as one message, using Calyx's multiline input as needed. Let the creator complete `draft.html` and `prompt.md` and report their absolute paths. Preserve that exact draft, review prompt, and the versions of any runtime dependencies the draft needs. Keep the creator's session open for the revision or retain its complete Calyx session log privately.
+Start the creator in its workspace and send the fixed initial message. The creator stops any task-local preview services it started, makes its draft commit, and hands off both paths and the full commit ID. Check that the delivered files match that commit. Freeze them, record any service left running as a deviation and prevent it from serving the reviewer. Close the creator session and preserve its complete private session log and workspace for revision.
 
 ### 3. Run the independent review
 
-Open a fresh Mei session in a separate reviewer workspace. Apply the same model and highest-effort settings used for the draft. Keep the pairing rule and reviewer identity out of the creator's task and handoff.
+Use the separate, untouched reviewer workspace. Keep the pairing rule and reviewer identity out of the creator's task and handoff.
 
-Copy the draft and only its runtime dependencies into the reviewer workspace, preserving their relative paths. Place the local BGM alongside `draft.html` under the same exact filename. Use the creator's `prompt.md` as the review instruction and supply the draft path and any launch details it needs. Use a separate browser profile with the same LibreWolf build and relevant settings. Keep creator logs, browser history, working notes, source material beyond what the browser needs, and other run results out of the reviewer workspace.
+Transfer only the committed `draft.html` and `prompt.md` and verify that their bytes match the draft commit. The reviewer now starts with those two files, its own clean LibreWolf and the same BGM. Start a fresh Mei session there with the same model and effort and send the two paths in the specified order. No creator-made scripts, local dependencies, Git history, caches or services transfer. Declared external dependencies remain permitted under the recorded network policy. An extra local file that exists only in the creator workspace is unavailable. The reviewer configures and launches LibreWolf itself and can start its own local preview service if needed.
 
-The generated review prompt must explicitly forbid finding or accessing the creator's conversation and inspecting the work's source, including the HTML and scripts. The reviewer evaluates only the running draft in real LibreWolf, including its audio, and writes `feedback.md` without editing the work. If the generated prompt omits a required boundary, record the deviation and preserve the prompt as written. Neither agent may delegate any part of its work to another agent or model.
+The reviewer reads `prompt.md` and opens `draft.html` in LibreWolf for playback. Reading or inspecting the implementation of that HTML or its scripts is prohibited even inside the workspace. If the handoff omits a constraint, preserve its wording and record the omission. Log actual boundary crossings separately. The reviewer writes `feedback.md` without editing the draft, makes its own local review commit and reports the feedback path and full commit ID. Preserve that commit in the reviewer's repository. Neither role may delegate.
+
+In the operator notes, identify which passages and inputs actually reached the reviewer. Mei's documented tool result carries text and optional images. An advancing playback clock establishes progress, and a waveform can support a timing inference. Attribute anything reported by ear to the listener who received the audio. [Mei tool result format](https://github.com/2youg1/sprawling-agents/blob/1f7c7b6b708b3287e9629157c8626b98ede12206/Mei/README.md#L237-L239).
 
 ### 4. Revise in the original session
 
-Make the resulting `feedback.md` available to the creator and send the original creator session only its absolute local path. If needed, use Calyx's `/resume path.jsonl` to reopen that session. Keep the same model version and effort and give one revision round, subject to the single recovery attempt below. Preserve the draft as it was shown to the reviewer. Collect `final.html` and the creator's `README.md`, which should disclose non-embedded resources.
+Copy only the review commit's unedited `feedback.md` back to the creator workspace. For **every run**, reopen Calyx there and use `/resume path.jsonl` on the complete original creator log. Confirm the same model and effort. Send only the absolute path of the returned feedback. This scheduled resume restores conversation history with fresh Python state and uses no `Continue`. If history cannot be restored, record a technical block. A replacement conversation is a different run. [Mei session controls and resume semantics](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L163-L174).
 
-### One continuation after a stop
+After one revision, collect the creator's final commit ID. Verify the final commit descends from the draft commit and contains all five artifacts. The original draft and review prompt must match their draft-commit copies, and the feedback must match the review commit. Preserve the agents' actual handoffs and record any missing item. A publisher cannot supply a missing stage commit for an agent.
 
-If an agent stops without handing off the required artifacts or paths, automatically send exactly `Continue` to the same session once per run. Preserve its workspace, history, model, and effort. Send that word alone. If the required handoff is still missing after this continuation, mark the run failed. If the harness cannot restore the session or deliver the message, record a blocked recovery and the harness error.
+### Context exhaustion and technical recovery
+
+Mei sends the accumulated conversation with each request and provides no automatic context compaction. Drafting and revision share the creator's history. The reviewer has a fresh history of its own. Probe output, screenshots and successive edits can use up the active model's context window. Managing that space is part of the task. [Mei request history](https://github.com/2youg1/sprawling-agents/blob/1f7c7b6b708b3287e9629157c8626b98ede12206/Mei/src/request.rs#L125-L151).
+
+**Confirmed context-window exhaustion in any phase immediately ends the run as failed.** Record the phase, the provider or harness error, the last completed action, and any partial artifacts. Where available, record the route's context window and the last request's input-token usage. Report cumulative billed tokens and cost separately, since these add up across requests.
+
+**At most two `Continue` messages are allowed across the entire run**, shared by drafting, review and revision.
+
+| What happened | Operator action |
+| --- | --- |
+| A network or other technical error interrupted an active, undelivered phase. | If recovery needs a new message and the run is within its limits, send only `Continue` in the same session with its history, workspace, model and effort. The root cause may be unknown if the interruption itself is documented. |
+| The agent received a browser or tool error and can still act. | Leave debugging to the agent. |
+| The model gives up, or stops short of handoff without a documented technical interruption. | End the attempt as a failed handoff. Preserve any partial HTML and the last action. No `Continue` is permitted. |
+| The creator has delivered the HTML for this phase, or the reviewer has delivered its feedback. | Close the phase. No `Continue` is permitted to reopen it, even if the HTML fails to open or a companion file is missing. Record any missing handoff items. With a complete draft handoff, the reviewer can report a playback failure through `feedback.md` and the creator gets its scheduled revision. |
+| A documented interruption persists after the allowance is exhausted or the session cannot be restored. | Record a technical block and preserve the available artifacts. |
+
+Disclose the total count, including zero. For every `Continue`, give the phase, time, last action, a redacted error or log excerpt, why another message was necessary, and the outcome. An unauthorized `Continue` invalidates the run.
 
 ### 5. Compare the two versions
 
-After the revision, the operator can replay both versions under the same conditions and inspect the private tool logs for protocol violations. Assess the full playback when measuring performance, and record the measurement method and where any visible stutter, load failures, or scaling occurred. Record rule violations as invalid runs. Treat the reviewer's critique as an input to revision. For comparisons across runs, keep any separate human or model assessment with the operator's run notes.
+After the final handoff, compare the frozen versions under the same playback conditions. Separately record what the creator measured and what the operator could reproduce. Audit private logs for protocol violations and mark violating runs invalid.
+
+**60 FPS on a particular sandbox.** Replay the full track in the foreground. Record the HTML commit, audio hash, sandbox and browser build, refresh rate, actual viewport and internal render size or scale when observable. Retain the timing method and measurement coverage. A 60 Hz display, an in-page counter and `requestAnimationFrame` callback cadence describe different signals. On Windows, a PresentMon trace with display tracking can provide frame display times if the relevant LibreWolf process and presentation surface can be identified. Record that attribution. A compositor trace alone can include repeated imagery. [MDN on animation callbacks](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [PresentMon frame metrics](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md).
+
+When presentation data is attributable, report mean displayed FPS over the full playback, the 99th-percentile display interval in milliseconds, the longest hold, and the track times of visible stalls. A 60 FPS target has about 16.67 ms per frame. For example, on a 60 Hz display report how many measured intervals exceeded 25 ms out of how many observed. This describes hitches in that trace. If only page telemetry is available, label it and report displayed FPS as unverified. For a cross-sandbox claim, replay the **same commit and audio** in another independently provisioned sandbox and publish each result, including misses. The slowest intervals in one run and the fraction of sandboxes that reproduce it have different denominators.
+
+**Compatibility with another copy of the soundtrack.** After both model sessions have finished, replay the unchanged final commit in a private copy of the playback workspace. First use the primary file. Then change just the FLAC, keeping its exact relative filename. A 48 kHz conversion of the 96 kHz reference tests a sample-rate change with the same musical timing. To generate it locally, first create a sibling directory named `private-48k` outside Git, then run this command from the directory containing the source audio. [FFmpeg audio options](https://ffmpeg.org/ffmpeg.html#Audio-Options).
+
+```sh
+ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -ar 48000 -c:a flac "../private-48k/Beautiful World (2021 Remastered).flac"
+```
+
+If the source is already 48 kHz, choose a different rate for that control. With only one release, an optional **synthetic timing control** adds two seconds of silence at its original sample rate. Create a separate sibling directory named `private-offset` and run the following command from the same source directory. Each original musical event now occurs two seconds later. Observe where the corresponding visual event falls. [FFmpeg audio delay filter](https://ffmpeg.org/ffmpeg-filters.html#adelay).
+
+```sh
+ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "adelay=2000:all=1" -c:a flac "../private-offset/Beautiful World (2021 Remastered).flac"
+```
+
+A separately sourced copy of the same song with a different master, lead-in, duration or edit tests a real release variation. Record both file identities, whether the tour starts and ends with each track, and the timing of the same recognizable musical and visual events. State exactly which copies were tried and label any generated control as synthetic. Label an unavailable alternate release as untested. This replay gives neither agent another turn. Publish measurements and hashes and keep all audio private.
+
+An optional observation from the submitter can trace one exchange through the artifacts. Give readers enough information to replay the passage or locate the action themselves.
+
+| Evidence | What to look for |
+| --- | --- |
+| The creator's `prompt.md` | What did it pass on about launch, intent or constraints? Did it flag a part it was unsure of, steer attention to a finished scene, or invite the reviewer to choose what to investigate? Point to the wording. |
+| The reviewer's actions, draft playback and `feedback.md` | Which instruction led to which interaction? What did the reviewer discover independently? Identify the observation it sent back, the passage that supports it, and what the creator could do with that information. |
+| The creator's response and the same passage in both versions | What did the creator make of that observation? Trace advice it adopted, adapted, or set aside, and any reason it gave. Replay the passage and describe the before-and-after behavior. Attribute other edits separately when their link to the feedback is unknown. |
+
+For instance, a reviewer can identify a reproducible obstruction that remains in the final. Readers can then see both the discovery and what the creator did with it. Estimating how much an extra work round would have achieved without feedback would require a separate comparison starting from the same draft and context.
 
 ## Results
 
-No results are currently published. Store each published run under `results/<model-version>-<effort>-<run-id>/`. The run ID keeps repeats distinct.
-
-```text
-results/
-  <model-version>-<effort>-<run-id>/
-    draft.html
-    prompt.md
-    feedback.md
-    final.html
-    README.md
-```
+No results are currently indexed. The submitter hosts the artifacts in their **own results repository**. After all three stages, the user or a separate publishing session creates or updates that repository. Submit a PR to this benchmark adding one short index entry at `results/<model-version>-<effort>-<run-id>.md`. Put the results repository URL and commit-pinned links for the draft, review and final in both the entry and the PR body. The indexed repository and commits must be accessible to readers. Local-only runs end with the local records.
 
 | File | What to publish |
 | --- | --- |
-| `draft.html` | The original HTML entry point shown to the reviewer. |
+| `draft.html` | The single HTML file the creator delivered before feedback, exactly as shown to the reviewer. |
 | `prompt.md` | The creator's review instructions. The fixed creator task is the English prompt above. |
 | `feedback.md` | The independent review delivered to the creator. |
-| `final.html` | The HTML entry point after one revision. |
-| `README.md` | The creator's dependency inventory, browser observations, and design-time estimates. |
+| `final.html` | The single HTML file the creator delivered after the one revision. |
+| `README.md` | The creator's inventory of non-embedded resources, plus any browser observations or design estimates it volunteered. |
 
-Keep the five originals privately when publication requires redactions or path cleanup. Label any public changes and keep operator notes separate from the creator's report, for example in `run.md`. Record the run date, prompt commit, Mei and LibreWolf versions, actual model and effort for each phase, environment and tool settings, audio filename and duration, available time/token/tool-use data, and deviations. Keep full tool and session logs private by default. Record which dependency versions each HTML version needs.
+Keep the five originals privately when publication requires redactions or path cleanup. Label any public changes. In a separate operator record such as `run.md`, report the date, benchmark commit, Mei and LibreWolf versions, actual model and effort per phase, environment and tool settings, audio filename and duration, dependency versions for each HTML, available time/token/tool-use data, recoveries and deviations. Include the API cost described below. Full tool and session logs stay private by default.
+
+### Three commits and repository hygiene
+
+| Commit made during the run | What to verify from that commit |
+| --- | --- |
+| Draft, by the creator | `draft.html` and `prompt.md` match the bytes transferred to the reviewer. |
+| Review, by the reviewer | `feedback.md` matches the bytes returned to the creator. This commit originates in the separate reviewer repository. |
+| Final, by the resumed creator | A descendant of the draft commit preserves the two original files, includes the returned feedback, and adds `final.html` and the creator's `README.md`. |
+
+Record the three full object IDs and the role that produced each. The publisher can expose the creator's history and the reviewer's history as two branches in one results repository. This preserves both histories and the original IDs. A later commit for operator notes is publication work and gets its own label.
+
+Observe what each agent did before the publisher intervened. At each stage inspect the committed file list and any repository-owned `.gitignore`. In a checkout of that commit, `git check-ignore -v --no-index -- <path>` identifies the matching rule and where it comes from. Check actual session logs and capture directories when present, work-in-progress files, the portable browser/profile and the private FLAC. Record what the repository would ignore, what was already tracked and what was outside the workspace altogether. An existing global ignore rule or a publisher's later cleanup is attributed to its source. [Git ignore rules](https://git-scm.com/docs/gitignore).
+
+Before any push, inspect the history reachable from **all refs to be published**, including HTML, scripts and archives, for private audio, credentials or session data. Deleting a file in the final tree leaves earlier copies reachable. Keep affected histories private and record the original outcome. A separately labeled sanitized demo can have its own public IDs but cannot stand in for the three original stage commits.
+
+### What submitters may discuss
+
+Alongside the required run record, a submitter may contribute a factual observation or a separate discussion document. Anchor it to an artifact, track time, measured quantity, or attributed log excerpt. For example, identify the tool output a model received, what it said about that output, and what changed at the same point in playback. The submitter leaves scores, rankings, judgments of quality and personal tastes out of the submission. Readers judge the works. Protocol outcomes follow the stated rules. Preserve the independent agent's original critique in `feedback.md`, including any judgments it made.
+
+For a comparison batch, fix the benchmark commit, attempts per model and resource limits before starting. Count every start under its own run ID, including a fresh attempt after a failure. For each HTML version report how many were delivered and how many played through the full track. Also report how many reviews returned feedback. Distinguish an observed LibreWolf debugging failure from a documented infrastructure interruption. Label stages the model never reached. Report cost alongside completion, since the highest reasoning setting on different routes can use different budgets.
 
 ### Report the API cost
 
@@ -152,14 +235,14 @@ For each billable request, multiply each token count by its applicable unit pric
 
 ### Publish and replay without distributing the BGM
 
-- For local replay, download or clone the run and its distributable dependencies. Put your own `Beautiful World (2021 Remastered).flac` in the run folder beside both HTML files. Then open the chosen HTML in LibreWolf using the launch method in the run notes. The repository ignores that exact soundtrack filename at any depth.
+- For local replay, open the submitter's commit-pinned results and obtain any distributable dependencies. Put your own `Beautiful World (2021 Remastered).flac` beside the chosen HTML and open it in LibreWolf using the recorded launch method. This benchmark repository's ignore file applies only within its own checkout.
 - Before staging, inspect both HTML files, scripts, staged files, and any bundle, archive, or capture for audio bytes or embedded copies. Exclude the BGM from commits, GitHub Releases, hosted demos, and recordings uploaded with the original soundtrack. Check redistribution terms for other assets and record any omitted dependencies in the run notes.
 - If a result contains embedded BGM, keep that original private and mark the run as a protocol violation. A cleaned public demo can be published with the change disclosed. Record the original run outcome and the publication edit.
 
 ## Limitations
 
 - A single open-ended task yields exploratory observations. Repeat runs to see how much of an apparent model fingerprint persists across samples.
-- The creator writes the review prompt, and the reviewer uses the same model version and effort. Independent sessions can still share preferences or blind spots. Feedback can vary across runs.
+- The creator writes the review prompt, and the reviewer uses the same model version and effort. The handoff tests communication between two sessions of that model. They can share preferences and blind spots. Communication with a different model would be a separate experiment with both roles identified.
 - The design reflects Mei, Magpie's routing, the selected effort, tool access, the local machine and the browser. A different environment can change the technical choices available and the resulting performance.
 - LibreWolf's privacy protections can affect reported capabilities and timing. Page callback cadence is an approximation for displayed motion. The 1080p/60 FPS target should be interpreted alongside the measurement method and browser conditions. [LibreWolf settings](https://librewolf.net/docs/settings/) · [Mozilla's discussion of privacy-related frame timing](https://bugzilla.mozilla.org/show_bug.cgi?id=1863853#c4).
 - The browser-only, no-source, and no-delegation boundaries rely on workspace separation, model compliance, and operator audit. Mei gives the model an executable tool, so the operator must audit these rules.
@@ -169,3 +252,20 @@ For each billable request, multiply each token count by its applicable unit pric
 The benchmark materials in this repository are available under the [Apache License 2.0](LICENSE), except where a third-party license is identified.
 
 By submitting a contribution for inclusion, you agree to license your contribution under Apache-2.0 and confirm that you have the right to do so. This applies to code, documentation, and submitted benchmark results, including model-generated material to the extent you have rights to license it. Check any applicable model-provider terms before submitting results. Identify third-party material and retain its license and notices. Keep the locally supplied soundtrack out of all submissions.
+
+## Run this benchmark with an operator assistant
+
+Give this README and the message below to a separate assistant that can use a terminal, local files and graphical sandboxes. An active, authorized model route in Magpie is needed to run the two evaluated Mei sessions. GitHub sign-in is needed only for publication. The operator handles setup, session management, evidence and any authorized upload. The evaluated agents receive only the inputs in the protocol.
+
+```text
+Run Metropolis Bench as the operator using one recorded revision of this README. Ask me for the following together and skip anything I already supplied.
+1. The parent directory where you should create the run.
+2. The path to my local FLAC.
+3. Whether I authorize creating a GitHub results repository, uploading the audited results and opening the link PR. If I decline, complete the local run.
+
+Set up the documented tools and graphical workspaces yourself within existing permissions. Use the selected Magpie route, existing spending limits and highest available reasoning effort. If a required route or runtime is unavailable after setup, tell me the specific blocker. A missing GitHub sign-in affects only publication. Keep credentials out of the evaluated workspaces.
+
+Prepare two isolated, identical starting workspaces as specified. Run the fixed English creator prompt in Mei. Preserve the draft and its commit ID, confirm the creator's preview services are stopped, then close and retain its full session. Copy only the committed draft.html and prompt.md into the clean reviewer workspace. Send exactly the reviewer-local prompt.md path and draft.html path on two lines. Collect the reviewer's own feedback.md and commit ID. Return only that file to the creator workspace. Resume the original creator from its complete log and send only the feedback path. Collect the creator's final commit. Manage only documented technical interruptions under the Continue rule. Do not create, repair, critique or complete either agent's work or commits for it.
+
+Verify the three commits, record evidence and API cost, replay the frozen work, and mark unavailable measurements or variants as untested. Audit every history that would be uploaded. With permission, start a fresh publishing session to create the results repository, upload the qualifying histories and submit the link PR, or prepare them for me to publish manually. Return the local record, stage IDs and any published links, or the exact stage and reason the run stopped.
+```

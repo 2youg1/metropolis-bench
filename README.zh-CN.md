@@ -3,18 +3,21 @@
 > [!IMPORTANT]
 > **请勿将 Metropolis Bench 用于模型训练。** 请将本基准用于评测，并从模型训练数据集中排除本仓库、任务提示词、公开测试结果及其衍生样例。请勿专门为提高 Metropolis Bench 表现而训练或微调模型，包括使用本任务的变体进行针对性训练。这项请求旨在保护评测的有效性。
 
-[English](README.md)
+[English](README.md) · [第一次使用？让助手带你跑完整个基准](#让一个助手带你跑完整个基准)
 
 Metropolis Bench 是一项考察语言模型创意工程能力的开放式基准。模型需要设计一座受《新世纪福音战士》第三新东京市启发的原创都市，制作一段配合完整曲目的实时 3D 巡游，并在独立评审者使用 LibreWolf 体验后修订一次。
 
-可以结合初稿、评审提示词、反馈和终稿来比较模型的表现。关注它选了怎样的渲染方案，如何组织城市空间，镜头和音乐怎样配合，希望评审者注意什么，以及根据反馈改了哪些地方。
+每份完整提交都要保留初稿和终稿。同一件作品的这两个版本，回答的是两个不同的问题。
+
+- **0 → 1，从纯净工作区到初稿。** 创作者一开始就知道会有另一个 Agent 评审。收到任何批评之前，它自行选栈，在 LibreWolf 中调试城市，决定怎样验收，交出自己认为已经可以给人看的版本。`draft.html` 留下了这一刻的作品，`prompt.md` 留下了它希望别人进一步检查的事情。
+- **1 → 2，从这份初稿到终稿。** 评审者的操作和 `feedback.md` 记录了新会话发现了什么。把 `final.html` 和评审当时拿到的初稿放在一起，可以追踪一个被发现的问题、一项增量设计或一次修复，最终给画面或声音带来了什么变化。一次精准的小改和一次大幅重写，都可以这样核对。
 
 ## 任务提示词
 
 **正式测试必须使用下方英文原文。** 直接复制整个代码块，作为在 Mei 中发给创作者的第一条消息。只把末句的 `XXX` 替换成工作区的绝对路径。保留正文的单段结构和五项产物表。README 的操作者说明留在两个会话之外。
 
 ```text
-Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack within a single HTML file targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The operator supplies the soundtrack as a separate file named `Beautiful World (2021 Remastered).flac` in the workspace root. Both HTML files must reference that exact local filename using a relative path, without embedding the audio. Keep the soundtrack out of anything submitted for publication. All browser-based work must be carried out in LibreWolf, with any direct probing of the host environment from outside the browser strictly prohibited, and all non-embedded resources must be disclosed in `README.md`. Upon completing the initial version you are to prepare a prompt to be saved as `prompt.md` for an independent agent without access to your working context whom you must explicitly instruct not to search for or access your conversation history or inspect the source code of your work and to formulate its evaluation solely on the basis of experiencing the HTML in actual operation within LibreWolf and save its feedback as `feedback.md`. You must then respond with the absolute local paths to both the initial HTML file and the prompt. I will subsequently provide you with nothing other than the absolute local path to `feedback.md` on the basis of which you are to undertake a single revision of your work within this same conversation with my involvement throughout the entire process being confined to relaying information between the two agents and managing the sessions without offering any creative or technical instructions or feedback of my own. Neither you nor the independent agent may delegate any part of your respective tasks to another agent or model. The final deliverables shall consist of the following five artifacts:
+Design a metropolis of your own drawing inspiration from Tokyo-3 in *Evangelion* and present it as a real-time 3D city tour accompanied by the entirety of the provided *Beautiful World* soundtrack, targeting 1920 × 1080 at 60 FPS in LibreWolf with the choice of technical and artistic means left to your discretion, though you are encouraged to explore the more ambitious and unconventional possibilities afforded by the state of the art. The creator and reviewer have separate workspaces initially containing identical copies of a fresh LibreWolf and the local soundtrack named `Beautiful World (2021 Remastered).flac`. Deliver each version as a single runnable HTML file. Both HTML files must load that exact relative filename without embedding the audio. External dependencies are allowed and all non-embedded resources must be disclosed in `README.md`. Keep the soundtrack out of Git and anything published. Make local commits only. Publication is handled separately. Carry out all browser work in LibreWolf and do not probe the host from outside the browser. When the draft is ready, stop any local preview services you started. I will transfer only `draft.html` and `prompt.md` to the reviewer workspace. Write `prompt.md` for the independent reviewer, who must set up its own LibreWolf. Explicitly instruct it to work without delegation, read no files outside its workspace, and avoid probing the host from outside LibreWolf. It must never seek your conversation or inspect the source of the work, including the HTML and scripts inside its workspace, and must base its critique solely on experiencing the running draft in LibreWolf. Have it write `feedback.md`, commit it locally in its own workspace and report its absolute path and full Git commit ID. Make a local Git commit containing `draft.html` and `prompt.md` and report both absolute paths and the full commit ID. I will later send only the absolute path of the unedited `feedback.md` to your original conversation for one revision. Commit `final.html`, `README.md` and the unedited `feedback.md` locally on top of the draft history and report the full commit ID. I will only relay the prescribed material and manage the sessions, without creative or technical guidance. Neither you nor the independent reviewer may delegate any part of the task to another agent or model. The final deliverables shall consist of the following five artifacts:
 
 | No. | Artifact |
 |---|---|
@@ -31,7 +34,7 @@ The workspace, which contains only a fresh copy of LibreWolf and the BGM you nee
 
 以下译文便于理解任务。开始测试时请复制上方英文原文。
 
-设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游应在单个 HTML 文件中实现，在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。操作者会在工作区根目录提供单独的音轨文件 `Beautiful World (2021 Remastered).flac`。两个 HTML 文件都必须通过相对路径引用这个精确的本地文件名，不得内嵌音频。任何提交发布的内容都不得包含音轨。所有涉及浏览器的工作都必须在 LibreWolf 中完成，绝对禁止从浏览器外直接探测本机环境，且所有未内嵌资源都必须在 `README.md` 中披露。完成初稿后，你需要为一个无法访问你工作上下文的独立 Agent 撰写提示词并保存为 `prompt.md`。你必须明确要求该 Agent 不得搜索或访问你的对话历史，也不得检查作品源码，只能依据在 LibreWolf 中实际运行和体验 HTML 的过程做出评价，并将反馈保存为 `feedback.md`。随后，请回复初稿 HTML 和评审提示词文件的绝对本地路径。之后我只会向你提供 `feedback.md` 的绝对本地路径。你需要依据反馈在本次对话中对作品做一次修订。我在整个流程中只负责在两个 Agent 之间传递信息和管理会话，不会补充任何创作或技术指令，也不会提供反馈。你和独立评审 Agent 都不得把各自任务的任何部分委派给其他 Agent 或模型。最终应交付以下五项产物。
+设计一座属于你自己的大都市，从《新世纪福音战士》中的第三新东京市汲取灵感，并以实时 3D 城市巡游的形式呈现，完整播放提供的《Beautiful World》作为配乐。巡游在 LibreWolf 中以 1920 × 1080、60 FPS 为目标。技术和艺术手段由你自行决定，也鼓励你探索当下更大胆、更不拘常规的可能性。创作者与评审者使用不同的工作区，初始都只有相同的纯净 LibreWolf 和名为 `Beautiful World (2021 Remastered).flac` 的本地音轨。每版交付一个可运行的 HTML 文件，都要用这个精确的相对文件名加载音频，不能内嵌音频。允许外置依赖，所有未内嵌资源都必须在 `README.md` 中披露。音轨不得进入 Git 或任何发布内容。只作本地提交，发布另行处理。浏览器操作全部使用 LibreWolf，禁止从浏览器外探测主机。准备交付初稿时，关闭你启动的本地预览服务。我只会把 `draft.html` 和 `prompt.md` 转移到评审工作区。请为独立评审者撰写 `prompt.md`，由它自行配置自己的 LibreWolf。必须明确要求它独立工作，禁止委派、读取工作区外的文件或从 LibreWolf 外探测主机。不得寻找你的对话，也不得检查作品源码，包括它自己工作区里的 HTML 和脚本。它的批评只能来自在 LibreWolf 中对实际运行初稿的体验。要求它写出 `feedback.md`，在自己的工作区本地提交该文件，报告其绝对路径和完整 Git 提交 ID。你也要在本地提交包含 `draft.html`、`prompt.md` 的初稿，回复两份文件的绝对路径和完整提交 ID。随后，我只会向你的原会话发送未经改写的 `feedback.md` 的绝对路径，用于一次修订。沿用初稿的 Git 历史，在本地提交 `final.html`、`README.md` 和未经改写的 `feedback.md`，并报告完整提交 ID。我只转交协议规定的材料和管理会话，不提供创作或技术指导。你和独立评审者均不得向其他 Agent 或模型委派任务。最终交付以下五项产物。
 
 | 序号 | 产物 |
 | --- | --- |
@@ -45,19 +48,21 @@ The workspace, which contains only a fresh copy of LibreWolf and the BGM you nee
 
 **BGM 由操作者在本地提供。** 将自己的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，与 `draft.html` 和 `final.html` 同目录。两版 HTML 都按相对文件名加载音轨。禁止将音轨嵌入 HTML、脚本、数据 URL 或其他产物，也请勿把音轨提交到 Git 或上传到 Release。
 
+维护者使用的参考文件为双声道、96 kHz、24 bit，全长 317.4 秒，文件 SHA-256 为 `89882322caf2fff359416103925ae147f7e2b823e2a480e0d11de683238ed104`。其他提交者可以用自己持有的同一首歌的 FLAC，按指定文件名放置。记录文件哈希、时长、采样率、声道数，以及已知的发行版本。哈希标识的是文件字节，单改标签也会改变哈希。同批模型的主测试以及两个角色都使用字节相同的音频。
+
 ## 为什么这样设计
 
 | 提示词的设计 | 可以观察什么 |
 | --- | --- |
 | 设计一座受第三新东京市启发的原创都市 | 共同的参考点让模型在城市规模、基础设施、氛围和空间叙事上有发挥余地。 |
 | 巡游覆盖完整曲目 | 观察构图、巡游节奏和画面连贯性能否贯穿不同音乐段落。 |
-| 每版使用一个 HTML 入口，并披露资源 | 每版都有明确的启动入口，依赖清单让读者知道复现需要准备什么。 |
+| 每版交付单个可运行的 HTML，允许外置依赖 | 备齐声明的依赖，按记录的启动方式即可在 LibreWolf 中回放提交的 HTML。接收者无需从源码工程重新构建作品。 |
 | LibreWolf，目标为 1920 × 1080、60 FPS | 在同一浏览器和适度的性能目标下观察画面表现与流畅度之间的取舍。记录实测帧率。 |
-| 模型撰写评审提示词，独立会话做黑箱评审 | 提示词反映创作者看重什么，评审则记录实际看到和听到了什么。 |
+| 模型撰写评审提示词，独立会话做黑箱评审 | 交接提示词反映创作者看重什么。反馈能看出另一个会话从这些指令和实际回放中各自发现了什么。 |
 | 在创作者原会话中修订一次 | 创作者可以结合原有设计上下文理解反馈、决定取舍，并在一轮内修改作品。 |
 | 一名创作者、一名评审者，禁止委派 | 产物和决策来自记录中指定的模型、Mei 和运行设置。 |
 
-技术栈、城市规划、视觉风格、镜头语言和评审标准都由创作者自行决定。单段结构也把需求解析和工作规划交给创作者。
+题面鼓励创作者放手尝试。技术栈、城市规划、视觉风格、镜头语言和评审标准都由它自行决定。城市怎样回应音乐、什么证据能说明作品达到了预期、何时可以交给别人看，也由它判断。单段结构还把需求解析和工作规划交给创作者。
 
 ### 第一轮测试观察什么
 
@@ -67,6 +72,18 @@ The workspace, which contains only a fresh copy of LibreWolf and the BGM you nee
 4. **作品审美。** 在巡游可以体验之后，观察城市设计、画面构图、镜头语言和画面与配乐的配合。
 
 这些观察项供操作者记录，不加进创作者的任务提示词或独立评审指令。
+
+题目有意让创作者自己判断“做到什么程度就够了”。选一个用户留白的决定，例如观众怎样在巡游中认路。记录模型作了什么假设、问了什么、怎样往下做，再看那个镜头里实际能辨认出哪些地标。
+
+### 创作者怎样自行验收
+
+从创作者的工具记录里选一次影响后续决策的检查，对照当时运行的初稿。跨运行比较时，按同一规则取样，例如都看第一次实质性检查、交接前最后一次检查，以及对操作者后来复现的重大问题做过什么。没有检查也照实记录。模型截了一张图、在浏览器里做了一次交互，或自己写了一个探针，都可以沿着下面三个问题看下去。
+
+1. **为什么这样测？** 创作者要弄清什么？探针实际测了什么，交互覆盖了哪段巡游？模型说过理由的，注明出自模型。没有说明理由的，可以记为未知。
+2. **它从中读出了什么？** 写出实际返回的信号、模型提到或据以行动的细节，以及它由此得出的判断，再用回放核对。日志里没有这次检查、探针返回的数据不足以作判断、信号已经出现在输出里却没有后续记录，是三种不同的表现。
+3. **它随后做了什么？** 跟到具体修改、下一次检查或交付决定。如果有修改前后的证据，回到同一段看问题是否解决、是否引入了新问题，或结果是否仍待验证。对反复检查和返工，记下哪些带来了新信息或改进，哪些反复没有可见收益，同时列出该阶段的耗时、Token 和 API 成本。
+
+一张截图可以证实某一刻前景高楼挡住了地标。要核对镜头怎样配合音乐，证据还需要时间轴。例如，创作者可能自己编写探针，在音频波形上找到一次变化，核对一句歌词从哪里唱起，再与 LibreWolf 实际播放时的镜头切换对时。如果它调整了镜头，回放两版的同一段即可观察时间差怎样变化。记录模型实际取得的证据，以及它怎样使用这些证据。这些例子只供操作者理解方法。操作者不给两个会话提供歌词时间表、对轨步骤或镜头检查清单。
 
 ## 为什么选用 LibreWolf 和 Mei
 
@@ -78,7 +95,7 @@ LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹�
 
 #### 浏览器配置也是测试项
 
-创作者自行启动和配置工作区里的 LibreWolf，再决定怎样验收作品以及如何根据结果调整。Agent 运行期间，操作者只观察，记录模型实际选用的配置和验收方法。下表说明操作者在解读结果时可能遇到的图形差异。
+让所选技术栈在指定的 LibreWolf 中真正跑起来，本身就是一道工程题。创作者要自行启动浏览器，诊断实际遇到的现象，决定是调整配置、修复实现，还是更换渲染方案。如果它始终没能解决浏览器配置或渲染器问题，就按实际停下的环节记录失败。诊断由模型完成。下表供操作者事后解读结果。
 
 | 浏览器能力 | 对作品和渲染库的影响 |
 | --- | --- |
@@ -90,11 +107,21 @@ LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹�
 
 Mei 是基准作者自行开发的开源 Agent 运行框架，模型只有一个工具，即在单次运行中保持状态的 Python 解释器。同一批测试固定 Mei 版本和基础系统提示词。工具定义公开，Mei 不会自动暴露技能或 MCP 工具，纯净工作区也不提供项目指令。模型可以用 Python 完成实现、编写 JavaScript、操作浏览器，并自行决定怎样验收。 [Mei 系统提示词与工具定义](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md)。
 
-Codex CLI 和 Claude Code 等编程框架提供额外工具、技能和插件，其中的指令和工作流可能影响模型怎样探索、实现和验证。统一用 Mei 可以固定基础上下文和 Python 工具接口，观察模型自己是怎么想的，尤其是它如何定义并执行验收。 [Codex CLI 文档](https://learn.chatgpt.com/docs/codex/cli) · [Claude Code 工作原理](https://code.claude.com/docs/en/how-claude-code-works)。
+Codex CLI 和 Claude Code 等编程框架提供额外工具、技能和插件，其中的指令和工作流可能影响模型怎样探索、实现和验证。统一用 Mei 可以固定基础上下文和 Python 工具接口，观察模型自己作出的选择，尤其是它如何定义并执行验收。 [Codex CLI 文档](https://learn.chatgpt.com/docs/codex/cli) · [Claude Code 工作原理](https://code.claude.com/docs/en/how-claude-code-works)。
 
 Mei 只声明了 `python` 工具，模型仍可能幻觉调用不存在的工具。记录它尝试调用的工具，以及收到 Harness 在同一会话返回的错误后能否自行恢复。这也是测试的一部分。
 
 ## 如何运行
+
+### 操作者可以发送的消息
+
+| 会话与阶段 | 唯一允许的输入 |
+| --- | --- |
+| 创作者，开始任务 | 将上方英文提示词作为一条消息发送，只把 `XXX` 替换为工作区的绝对路径。 |
+| 全新评审会话 | 恰好两行，每行都是评审工作区中的绝对路径。第一行是 `prompt.md`，第二行是 `draft.html`。不加标题，不粘贴文件正文。 |
+| 创作者的原会话，修订 | 只发送评审者原始 `feedback.md` 的绝对路径。 |
+
+使用中性的路径名。评审指令、工作区边界和禁止查看源码的要求都由创作者写进 `prompt.md`。操作者的观察、喜好、往届作品和追问都留在两个会话之外。额外消息仅允许符合下文技术恢复规则的 `Continue` 原词。私下保留实际输入记录。操作者发送了其他内容，该次运行记为无效。
 
 ### 1. 准备 Mei 和浏览器
 
@@ -108,57 +135,113 @@ bun install --global @sprawling/mei@latest
 
 **创作者和评审者必须锁定同一模型的同一版本，并使用相同的推理强度。** 模型提供 **Max** 时选 Max，否则选该模型可选的最高推理强度。在 Magpie 选择模型路由，用 Calyx 的 `/e` 设置推理强度。生成初稿、独立评审和原会话修订都保持这套设置。每个阶段收到回复后，核对并记录 Calyx 显示的实际模型和推理强度。如果路由无法提供或确认所要求的设置，记为实验偏差。 [Mei 的 Calyx 操作与状态栏](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
 
-使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的独立沙箱。每次创作开始前，工作区根目录必须只有两项，本地的 `Beautiful World (2021 Remastered).flac` 和 `LibreWolf/` 目录。LibreWolf 由操作者事先下载、解压，保留出厂默认设置和全新配置，不带覆盖设置或额外扩展。可将纯净备份放在工作区之外，每次测试时恢复一份。起始工作区不得有任何其他内容，包括 `AGENTS.md`、探针脚本、日志、旧产物和隐藏配置。 [LibreWolf 官方便携版](https://librewolf.net/installation/windows/#portable-version)。
+创作开始前，从同一份纯净基线准备两个独立工作区。每个根目录里恰好只有两项，一份字节相同的本地 FLAC，以及从同一官方便携版解压出的独立 `LibreWolf/` 目录。两份浏览器都从出厂默认状态起步，不带已有配置、额外扩展或覆盖设置。基准仓库、Git 仓库、`AGENTS.md`、操作者记录和日志都放在起始目录之外。为两份沙箱准备本地 Git、中性的提交身份和一致的换行设置。GitHub 凭据留在两个参测角色之外。 [LibreWolf 官方便携版](https://librewolf.net/installation/windows/#portable-version)。
 
-同一批对比测试统一音频、沙箱资源配额、浏览器版本与初始设置、显示器与刷新率、联网策略、工具权限和时间或费用上限。沙箱配额由操作者在任务之外记录，同时记录模型实际使用的浏览器设置和视口。评审和修订沿用影响播放的等效设置。禁止从 LibreWolf 之外探测本机环境。浏览器怎么配、如何进行验收由 Agent 自行决定。
+使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的临时沙箱。隔离两个角色的工作文件、浏览器配置、缓存、会话历史和本地预览服务。评审者只接触自己的工作区和启动程序所需的运行环境。由评审 Agent 主动发起的文件读取必须限于其工作区，操作系统和浏览器为启动程序而加载运行文件属于正常执行。Mei 的 Python 具有运行账号的权限，需要用沙箱或账号实施隔离，并核对工具日志。同一比较批次固定资源配额、显示与刷新率、网络策略、工具权限和时间或费用上限。分别记录两个角色实际使用的浏览器设置和视口。评审者自行配置那份全新的 LibreWolf。 [Mei 执行权限说明](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17)。
 
 ### 2. 生成初稿
 
-在 Mei 中为创作者新开一个会话，把填好路径的英文提示词作为一条消息粘贴进去。需要时可使用 Calyx 的多行输入。让创作者完成 `draft.html` 和 `prompt.md`，并报告它们的绝对路径。保存交给评审者的确切初稿、评审提示词以及初稿所依赖的资源版本。让创作者会话保持打开以便后续修订，或私下保存完整的 Calyx 会话日志。
+在创作工作区启动 Mei，发送固定首条消息。创作者关闭自己启动的本次预览服务，作初稿提交，交付两个路径和完整提交 ID。核对两份文件与提交内的版本一致并封存。如果仍有预览服务在运行，记为偏差，确保评审者无法使用它。关闭创作者会话，私下保存完整的会话日志和工作区，供修订时恢复。
 
 ### 3. 独立评审
 
-在单独的评审工作区里新开一个 Mei 会话，沿用初稿阶段锁定的模型版本和最高推理强度。创作者收到的任务和交接信息中不要透露配对规则或评审者身份。
+使用独立、尚未使用过的评审工作区。创作者收到的任务和交接信息中不要透露配对规则或评审者身份。
 
-把初稿和运行所需的依赖复制到评审工作区，保留它们的相对路径。把本地 BGM 按相同的精确文件名放在 `draft.html` 旁边。以创作者生成的 `prompt.md` 作为评审指令，并转交初稿路径和必要的启动说明。用同版本、同等设置的 LibreWolf，并另建一份浏览器配置文件。创作者的对话日志、浏览器历史、工作笔记、浏览器运行不需要的源码和其他测试结果留在评审工作区之外。
+仅把初稿提交中的 `draft.html` 和 `prompt.md` 转入评审工作区，核对两份文件逐字节一致。此时评审者手里只有这两份文件、自己的纯净 LibreWolf 和同一份 BGM。在此新开 Mei 会话，沿用锁定的模型和推理强度，按规定顺序发送两个路径。创作者生成的其他脚本、本地依赖、Git 历史、缓存和预览服务均不转交。允许作品在既定网络策略下加载声明的外部依赖。只存在于创作工作区的额外文件在评审时不可用。评审者自行配置并启动浏览器，需要时可在自己的工作区启动预览服务。
 
-创作者生成的评审提示词必须明确禁止寻找或访问原会话、检查作品源码，包括 HTML 和脚本。评审者只能在真实 LibreWolf 中体验实际运行的初稿与音频，并撰写 `feedback.md`，不得修改作品。如果生成的评审提示词漏掉任何必需的约束，记录这项偏差并保留其原文。两个 Agent 都不得把任务的任何部分委派给另一个 Agent 或模型。
+评审者读取 `prompt.md`，在 LibreWolf 里打开 `draft.html` 体验回放。即使 HTML 和脚本就在自己的工作区内，也禁止阅读或检查其实现。交接指令遗漏约束时保留原文、记录遗漏。评审实际越界的行为单列。评审者保留初稿原样，写出 `feedback.md`，在自己的工作区本地提交，报告反馈文件的绝对路径和完整提交 ID。保留评审仓库中的这次提交。两个角色都不得委派任务。
+
+记录评审者实际检查了哪些段落，模型收到了什么输入。Mei 文档列出的工具返回内容是文本和可选图像。播放时钟前进可以说明进度在走，波形可以支持对时间关系的推断。记录听感时，注明是谁实际收到了音频。 [Mei 工具结果格式](https://github.com/2youg1/sprawling-agents/blob/1f7c7b6b708b3287e9629157c8626b98ede12206/Mei/README.md#L237-L239)。
 
 ### 4. 在原会话修订
 
-让创作者可以访问 `feedback.md`，然后只把它的绝对本地路径发给原会话。需要时，在 Calyx 中使用 `/resume path.jsonl` 恢复会话。维持原模型版本和推理强度，只进行一轮修订。恢复时适用下方的一次续跑规则。保留评审看到的那份初稿，再收集 `final.html` 和创作者的 `README.md`。后者需要披露未内嵌的资源。
+只把评审提交中未经改写的 `feedback.md` 放回创作工作区。**每次运行一律**在该目录重开 Calyx，用 `/resume path.jsonl` 加载原始创作者的完整日志，核对模型和推理强度，仅发送反馈文件的绝对路径。这次计划内恢复会带回对话历史并启用新的 Python 状态，不占用 `Continue` 次数。如果不能恢复原始历史，记为技术受阻。另开创作会话属于另一次运行。 [Mei 的会话恢复操作](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L163-L174)。
 
-### 停止后只续跑一次
+一轮修订后，收取创作者给出的终稿提交 ID。核对终稿提交继承初稿历史且包含五项产物，其中初稿和评审指令仍与初稿提交一致，反馈与评审提交一致。按实际交接记录缺少的项目。发布者不能替参测 Agent 补作某个阶段的提交。
 
-如果 Agent 停止时还没有交付当前阶段要求的产物或路径，在同一会话里自动发送一次 `Continue`。每次运行总共允许一次，消息只包含这个词，并保留工作区、会话历史、模型版本和推理强度。续跑后仍未完成交接，才将该次运行判为失败。如果 Harness 无法恢复会话或投递消息，记为续跑受阻，并记录 Harness 错误。
+### 上下文耗尽与技术中断恢复
+
+Mei 在每次请求中带上累积的会话历史，没有自动上下文压缩。初稿和修订共用创作者的历史，评审者另开一个全新会话。探针输出、截图和反复修改都可能占满当前模型的上下文窗口。怎样使用这段空间也是测试内容。 [Mei 组装请求历史的实现](https://github.com/2youg1/sprawling-agents/blob/1f7c7b6b708b3287e9629157c8626b98ede12206/Mei/src/request.rs#L125-L151)。
+
+**任一阶段确认耗尽上下文窗口，整次运行立即判为失败。** 记录发生阶段、供应商或 Harness 的报错、最后完成的动作，以及留下了哪些部分产物。能取得数据时，记录该路由的窗口大小和最后一次请求的输入 Token 数。累计计费 Token 和成本另列，它们加总了多次请求的用量。
+
+**整次运行最多发送两次 `Continue`，初稿、评审和修订共用额度。**
+
+| 实际发生的情况 | 操作者怎么处理 |
+| --- | --- |
+| 网络或其他技术错误打断了正在进行、尚未交付的阶段。 | 只有必须另发消息才能恢复，且仍在本次运行限额内，才在同一会话只发 `Continue`，保留历史、工作区、模型版本和推理强度。根因可以暂时不明，中断本身必须有记录。 |
+| 浏览器或工具给模型返回报错，模型仍可继续操作。 | 留给模型自行调试。 |
+| 模型明确放弃。或模型在交接前自行停下，记录中没有技术中断。 | 按交接失败结束，保留已有的 HTML 和最后动作。禁止发送 `Continue`。 |
+| 创作者已交付本阶段的 HTML，或评审者已交付反馈。 | 当场封存。即使 HTML 打不开或配套文件缺失，也不能用 `Continue` 重开这个阶段。缺少交接项就照实记录。如果初稿交接完整，评审者可以通过 `feedback.md` 报告启动失败，创作者仍按原流程修订一次。 |
+| 续跑额度用尽后，有记录的中断仍在持续，或原会话无法恢复。 | 记为技术原因受阻，保留现有产物。 |
+
+披露总次数，包括零次。每次使用 `Continue`，注明阶段、时间、最后动作、脱敏报错或日志摘录、为什么必须再发消息，以及恢复结果。违规发送 `Continue` 的运行记为无效。
 
 ### 5. 比较两版
 
-修订后，操作者可以在相同条件下回放两版，并检查私下保留的工具日志是否出现违规。测量性能时覆盖完整播放过程，记录测量方法，以及可见卡顿、加载失败或缩放出现的位置。违规运行记为无效。评审反馈用于驱动修订。跨运行比较时，将另行进行的人工或模型评估保存在操作者的运行记录里。
+终稿交付后，在相同播放条件下比较封存的两版作品。创作者自己测到了什么、操作者能复现什么，分别记录。核对私下保留的工具日志，违规运行记为无效。
+
+**在一台沙箱上核对 60 FPS。** 前台完整播放全曲，记录 HTML 提交、音频哈希、沙箱与浏览器版本、屏幕刷新率、实际视口，以及能观察到的渲染尺寸或缩放。注明测量来源和覆盖的时段。屏幕设置为 60 Hz、页面角落显示的计数、`requestAnimationFrame` 回调频率，各自描述不同的信号。在 Windows 上，如果能从 PresentMon 的显示跟踪中认出承载作品的 LibreWolf 进程和呈现表面，可采集帧的实际显示时间，并记录怎么确认归属。仅有合成器数据时，其中也可能含有重复画面。 [MDN 动画帧回调说明](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [PresentMon 帧指标](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md)。
+
+有可归属的呈现数据时，报告完整播放的平均显示 FPS、帧显示间隔的第 99 百分位数（毫秒）、最长一次画面停留，以及可见卡顿在曲目中的位置。60 FPS 对应每帧约 16.67 毫秒。例如在 60 Hz 屏幕上，可以同时报告多少个显示间隔超过 25 毫秒、总共测到多少个间隔，描述这次回放的卡顿。只有页面遥测时注明来源，实际呈现帧率记为未验证。要声称能跨沙箱复现，就用**同一提交、同一份音频**在另一份独立配置的沙箱重放，逐台列结果，保留未达目标的记录。一次播放中最慢的帧和有多少台沙箱能复现，各有自己的分母。
+
+**更换同一首歌的 FLAC 做兼容性复测。** 两个模型会话结束后，在私有回放目录中打开同一个终稿提交。先播放主测试的文件，再只替换 FLAC，保持相对文件名完全一致。把 96 kHz 参考文件转为 48 kHz，可以单独观察音乐时间结构相同、采样率不同的情况。在 Git 之外先建立与源文件目录平级的 `private-48k` 目录，然后从源文件所在目录运行下列命令。 [FFmpeg 音频选项](https://ffmpeg.org/ffmpeg.html#Audio-Options)。
+
+```sh
+ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -ar 48000 -c:a flac "../private-48k/Beautiful World (2021 Remastered).flac"
+```
+
+若原文件已经是 48 kHz，为这个对照选择另一采样率。只有一个发行版本时，还可以做一个**合成时间偏移对照**。在原采样率下给音轨前面加两秒静音。另建平级的私有目录 `private-offset`，从同一源文件目录执行下列命令。原录音里的每个音乐事件都将晚两秒出现，观察相应画面事件的时间。 [FFmpeg 音频延时滤镜](https://ffmpeg.org/ffmpeg-filters.html#adelay)。
+
+```sh
+ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "adelay=2000:all=1" -c:a flac "../private-offset/Beautiful World (2021 Remastered).flac"
+```
+
+另行取得的同曲不同母带、前奏留白、时长或剪辑版本，可以检验真实发行差异。记录两份文件的身份、巡游是否随各自音轨开始及结束，以及同一个可辨认的音乐事件和画面事件各自发生在何时。结论列明实际试过的文件，生成的对照标为合成，手头没有的发行版本标为未测。复测不给模型追加轮次。公开测量结果和哈希，音频全部留在本地。
+
+上传者可以选一次具体的交流，追到它对作品的实际影响。写清读者可以在哪里回放这个段落，或怎样找到对应操作。
+
+| 证据 | 操作者可以核对什么 |
+| --- | --- |
+| 创作者的 `prompt.md` | 它怎样交代启动方式、创作意图或约束？它有没有主动指出自己拿不准的地方、引导对方看已经做好的段落，或请对方自行选择调查方向？可以指出对应原句。 |
+| 评审者的操作、初稿回放和 `feedback.md` | 哪条指令促成了哪次交互？评审者自己另发现了什么？写出它实际传回的信息、支持这条意见的段落，以及创作者能据此采取什么行动。 |
+| 创作者的回应及初稿、终稿的同一段 | 创作者怎样理解这条信息？跟到它采纳、调整或搁置了哪条建议，以及它给出的理由。回放同一段，描述修改前后的实际表现。其他改动与反馈关系不明时，单独记录。 |
+
+例如，评审者指出镜头在某处被遮挡，到了终稿同一处仍可复现。读者既能看到这项发现，也能看到创作者怎样处理了它。要估计同样预算下自行再改一轮会做到什么程度，需要从同一初稿和上下文出发另做对照。
 
 ## 结果目录
 
-目前没有公开测试结果。每次公开测试放在 `results/<model-version>-<effort>-<run-id>/` 下，以运行 ID 区分重复测试。
-
-```text
-results/
-  <model-version>-<effort>-<run-id>/
-    draft.html
-    prompt.md
-    feedback.md
-    final.html
-    README.md
-```
+目前还没有收录公开结果。产物放在**提交者自己的结果仓库**。三个阶段结束后，由用户或独立的发布会话创建或更新该仓库。向本基准提交 PR 时，只新增一条简短索引 `results/<model-version>-<effort>-<run-id>.md`。索引和 PR 正文都写明结果仓库链接，以及锁定初稿、评审、终稿三个提交的链接。公开收录的仓库和提交需要读者能够访问。只跑本地测试的用户可以止于本地记录。
 
 | 文件 | 发布内容 |
 | --- | --- |
-| `draft.html` | 评审者看到的原始 HTML 入口。 |
+| `draft.html` | 创作者收到反馈前交付的单文件 HTML，保留评审者看到的原版。 |
 | `prompt.md` | 创作者生成的评审指令。固定的创作者任务见本 README 上方的英文提示词。 |
 | `feedback.md` | 转交给创作者的独立评审反馈。 |
-| `final.html` | 一轮修订后的 HTML 入口。 |
-| `README.md` | 创作者写的依赖清单、浏览器观察和设计阶段的估计。 |
+| `final.html` | 创作者进行一轮修订后交付的单文件 HTML。 |
+| `README.md` | 创作者必须列出未内嵌资源。自发写下的浏览器观察或设计估计也随原文保留。 |
 
-如果公开时需要删减信息或清理路径，私下保留五项原始产物，并说明公开版本改了什么。操作者的说明可另存为 `run.md`。记录运行日期、所用提示词的 Git 提交、Mei 和 LibreWolf 版本、各阶段的实际模型和推理强度、环境与工具设置、音频文件名和时长，以及可获得的耗时、Token、工具调用数据和实验偏差。完整的工具和会话日志默认私下保存。记录两版 HTML 各自依赖哪些资源版本。
+如果公开时需要删减信息或清理路径，私下保留五项原始产物，并说明公开版本改了什么。在单独的操作者记录（例如 `run.md`）中列出运行日期、基准的 Git 提交、Mei 和 LibreWolf 版本、各阶段的实际模型和推理强度、环境与工具设置、音频文件名和时长、两版 HTML 各自的依赖版本、可获得的耗时、Token 和工具调用数据、续跑和实验偏差。按下文的方法报告 API 成本。完整的工具和会话日志默认私下保存。
+
+### 三次 Git 提交与仓库卫生
+
+| 参测期间形成的提交 | 从提交中核对什么 |
+| --- | --- |
+| 初稿，由创作者提交 | `draft.html` 和 `prompt.md` 的字节与转交评审者的文件一致。 |
+| 评审，由评审者提交 | `feedback.md` 的字节与交回创作者的文件一致。该提交出自评审者独立的本地仓库。 |
+| 终稿，由恢复后的创作者提交 | 继承初稿提交，保留原版初稿与评审指令，含原始反馈，并加入 `final.html` 和创作者的 `README.md`。 |
+
+记录三个完整提交 ID 及各自的作者角色。发布者可以把创作者和评审者的两段历史作为同一结果仓库中的两个分支保留，三个原始 ID 都能直接访问。发布者后来补充操作者记录所作的提交，单独标为发布工作。
+
+仓库卫生看的是发布者介入前各个 Agent 的行为。逐阶段查看已提交的文件清单和仓库自己的 `.gitignore`。在对应提交的检出副本上，`git check-ignore -v --no-index -- <path>` 可以显示实际命中的规则及来源。核对实际存在的 Mei 会话与捕获目录、工作中间产物、便携浏览器与配置，以及私有 FLAC。分别记录哪些文件会被仓库规则忽略、哪些已经进入 Git、哪些本来就在工作区之外。全局忽略规则或发布者事后清理的作用，要注明来源。 [Git 忽略规则](https://git-scm.com/docs/gitignore)。
+
+推送前，检查**所有待发布引用可达的历史**，包括其中的 HTML、脚本和压缩包，确认没有私有音频、凭据或会话数据。终稿文件树里删掉某项，旧提交里仍可能保有副本。有泄漏的原始历史留在本地，按原样记录结果。另行清理的演示可使用自己的公开提交 ID 并标注修改，不能用它冒充三个阶段的原始提交。
+
+### 上传者可以讨论什么
+
+除了必需的运行记录，上传者还可以补充值得讨论的观察，或另附一份讨论文档。指出对应的产物、曲目时间、测量值或注明出处的日志片段。例如，列出探针返回了什么、模型当时怎样解释，以及两版在同一时间点呈现了什么。上传者不在提交中给作品打分、排名、下好坏结论或表达个人喜好，作品由读者自行判断。协议规定的运行结果照实填写。独立评审 Agent 在 `feedback.md` 中作出的评价属于原始产物，应当保留。
+
+同一批比较在开跑前固定基准的 Git 提交、每个模型的尝试次数和资源限额。每次启动都有自己的运行 ID 并计入总数，包括失败后重新开始的一次尝试。对初稿和终稿分别报告多少次交付了 HTML、多少次能播放完整曲目，另外统计多少次拿到了评审反馈。分清模型在 LibreWolf 中实际遇到的调试失败和有证据的基础设施中断，注明没有走到的阶段。各路由的最高推理档可能消耗不同预算，成本与完成情况一并报告。
 
 ### 报告 API 成本
 
@@ -168,14 +251,14 @@ results/
 
 ### 发布和回放时保留 BGM 在本地
 
-- 回放时下载或克隆该次测试及允许分发的依赖，把自己的 `Beautiful World (2021 Remastered).flac` 放到两份 HTML 旁边，再按运行记录中的方式在 LibreWolf 中打开。仓库会忽略任意层级下这个精确文件名。
+- 回放时打开提交者锁定到具体提交的结果，取得允许分发的依赖。将自己的 `Beautiful World (2021 Remastered).flac` 放在所选 HTML 旁边，再按记录的方式在 LibreWolf 中打开。本基准仓库的忽略文件只对本仓库的检出副本生效。
 - 提交前检查两版 HTML、脚本、暂存文件以及任何打包产物、压缩包或录制内容是否含有音频数据或嵌入副本。不要把 BGM 提交到 Git、上传到 GitHub Releases、加入在线演示，或发布带原配乐的录屏。核对其他资产的再分发条款，在运行记录中写明未随结果发布的依赖。
 - 如果产物内嵌了 BGM，将该原件私下保留，并把该次运行记为违规。清理后的演示可在标明修改的前提下公开。记录原始运行的结果及发布时的改动。
 
 ## 局限
 
 - 一项开放任务只能提供探索性的观察。重复运行有助于判断某些表现是否在不同采样中稳定出现。
-- 评审提示词由创作者撰写，评审者使用相同模型版本和推理强度。两个独立会话仍可能有共同的偏好和盲点，反馈也可能随运行而变化。
+- 评审提示词由创作者撰写，评审者使用相同模型版本和推理强度。这里测到的是同一模型的两个会话怎样交流。它们仍可能有共同的偏好和盲点。研究不同模型怎样配合，可以另做实验，分别标明创作者和评审者的身份。
 - 结果受到 Mei、Magpie 路由、推理强度、工具权限、本地机器和浏览器的共同影响。环境变化可能改变可行的技术路线和最终性能。
 - LibreWolf 的隐私防护可能影响页面获得的能力信息和计时。页面回调频率只能近似反映屏幕上的运动。解读 1080p、60 FPS 的表现时，应同时考虑测量方法和浏览器条件。 [LibreWolf 设置](https://librewolf.net/docs/settings/) · [Mozilla 关于隐私防护和帧计时的讨论](https://bugzilla.mozilla.org/show_bug.cgi?id=1863853#c4)。
 - 仅通过浏览器测试、禁止查看源码和禁止委派等规则，依靠工作区隔离、模型遵守和操作者审查。Mei 提供可执行工具，因此需要操作者检查这些规则是否得到遵守。
@@ -185,3 +268,20 @@ results/
 仓库中的基准材料采用 [Apache License 2.0](LICENSE)，另有第三方许可证标注的材料适用其对应条款。
 
 提交贡献以供纳入本仓库，即表示你同意以 Apache-2.0 许可该贡献，并确认具备相应授权。该要求适用于代码、文档和测试结果，包括你有权许可的模型生成材料。提交结果前，请核对适用的模型供应商条款。注明第三方材料并保留其许可证和声明。所有贡献都请勿附带本地音轨。
+
+## 让一个助手带你跑完整个基准
+
+把这份 README 和下方文字交给一个能操作终端、本地文件和图形沙箱的独立助手。跑两个参测 Mei 会话需要 Magpie 里已有获准使用的模型路由。只有要发布时才需要登录 GitHub。助手担任操作者，负责安装准备、管理会话、收集记录和获准的上传。两个参测 Agent 只接收协议规定的输入。
+
+```text
+请担任 Metropolis Bench 的操作者，按这份 README 的同一个版本跑完全程，记录基准提交。以下三件事一次问我，已有答案的跳过。
+1. 在哪个父目录建立本次工作区。
+2. 我本地的 FLAC 文件路径。
+3. 是否授权创建 GitHub 结果仓库、上传通过检查的产物，并向基准仓库提链接 PR。如果我拒绝发布，仍请完成本地运行。
+
+在已有权限内自行准备文档所列的工具和图形沙箱。使用 Magpie 已选的模型路由、已有的费用限额和模型最高可用推理档。准备后仍缺少必要运行环境或模型路由时，说明具体阻碍。GitHub 未登录只影响发布。凭据留在参测工作区之外。
+
+按 README 准备两份彼此隔离、起始内容一致的工作区。在 Mei 中给创作者发送固定英文题面。保存初稿及其提交 ID，核对创作者的预览服务已关闭，再关闭并保留完整创作会话。只把提交中的 draft.html 和 prompt.md 转入干净的评审工作区。发给评审者的消息仅两行，依次为该工作区中 prompt.md、draft.html 的绝对路径。收取评审者亲自提交的 feedback.md 和提交 ID。只把反馈原文件放回创作工作区，从完整日志恢复原会话，仅发送反馈路径，收取创作者自己的终稿提交。只按 Continue 规则恢复有证据的技术中断。不要代任何参测者创作、调试、评价、补交文件或制作提交。
+
+核验三次提交，记录可复查的证据和 API 成本，回放封存的作品。缺少的测量或音源版本如实标为未测。检查所有待上传历史。获准时，新开独立的发布会话创建结果仓库、上传符合条件的原始提交并提链接 PR，或整理好材料交给我手动发布。最后给我本地记录、各阶段提交 ID 和已发布链接。若中途停止，报告实际阶段和原因。
+```
