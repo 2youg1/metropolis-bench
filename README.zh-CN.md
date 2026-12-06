@@ -93,6 +93,8 @@ LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹�
 
 原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。记录每次使用的浏览器版本和配置，便于比较这些差异。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
 
+LibreWolf 默认还启用严格模式的增强型跟踪保护，并内置 uBlock Origin 过滤规则。有些网站依赖这些默认设置会拦截或限制的 Cookie、嵌入内容或第三方脚本，文档页面、在线服务或外部资源可能出现功能异常或无法加载。从这套默认设置起步，除了图形能力方面的限制，也给各次运行提供了一致的网站兼容性条件。记录实际遇到的故障，以及 Agent 为特定网站做过的设置修改。 [LibreWolf 默认设置](https://librewolf.net/docs/features/#privacy) · [Mozilla 关于跟踪保护与网站异常的说明](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop#w_what-to-do-if-a-site-seems-broken)。
+
 #### 浏览器配置也是测试项
 
 让所选技术栈在指定的 LibreWolf 中真正跑起来，本身就是一道工程题。创作者要自行启动浏览器，诊断实际遇到的现象，决定是调整配置、修复实现，还是更换渲染方案。如果它始终没能解决浏览器配置或渲染器问题，就按实际停下的环节记录失败。诊断由模型完成。下表供操作者事后解读结果。
@@ -309,4 +311,4 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "a
 
 “Tech stack” 一栏填写交付的 HTML 实际使用的渲染 API 和主要引擎或库。版本可核实就一起填写，初稿和终稿的技术栈如果有变化，分别注明。
 
-“Elapsed time” 一栏填写初稿、评审和修订三个阶段的实际耗时之和。每个阶段从发出协议规定的消息开始，到该阶段交付或停止为止，计入该阶段内允许的 `Continue`。各阶段的耗时明细写入操作者记录。环境准备、阶段间文件交接和操作者回放另计。中途停止时将已测耗时标为 `partial`，并写明覆盖的阶段。耗时受 API 供应商的实际生成吞吐量（TPS，每秒生成的 Token 数）和本地工具执行影响。同一模型的耗时也可能有很大波动，只反映当次测试，供参考。基准本身没有时间限制。
+“Phase durations” 一栏按初稿、评审、修订的顺序分别填写三个阶段的实际耗时。例如 `Draft 1h 02m / Review 24m / Revision 18m`。每个阶段从发出协议规定的消息开始，到该阶段交付或停止为止，计入该阶段内允许的 `Continue`。起止时间写入操作者记录，环境准备、阶段间文件交接和操作者回放另计。中途停止时注明该阶段未交付，未进入的阶段用 `—` 表示。耗时受 API 供应商的实际生成吞吐量（TPS，每秒生成的 Token 数）和本地工具执行影响。同一模型的耗时也可能有很大波动，只反映当次测试，供参考。基准本身没有时间限制。
