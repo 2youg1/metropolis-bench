@@ -64,6 +64,20 @@ LibreWolf Path: XXX
 
 技术栈、城市规划、视觉风格、镜头语言和评审标准都由创作者自行决定。单段结构也把需求解析和工作规划交给创作者。
 
+## 为什么选用 LibreWolf 和 Mei
+
+### 为什么用 LibreWolf
+
+LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹识别）。RFP 会限制网页能获取的机器信息，例如对网页看到的窗口尺寸取整，影响动画计时，并限制对显卡驱动信息的访问。基准保留这些防护，让模型依据真实浏览器开放的 Web API 和实测结果来估计可用的图形性能预算。 [LibreWolf 默认设置](https://librewolf.net/docs/features/#privacy) · [LibreWolf RFP 常见问题](https://librewolf.net/docs/faq/#what-are-the-most-common-downsides-of-rfp-resist-fingerprinting) · [MDN 关于显卡驱动信息的说明](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info)。
+
+原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。固定 LibreWolf 版本和配置，可以让各次运行在这些方面保持一致。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
+
+### 为什么用 Mei
+
+Mei 是基准作者自行开发的开源 Agent 运行框架。它只给模型提供一个工具，即在单次运行中保持状态的 Python 解释器。模型可以用它读写文件、调用已安装的工具、查看截图。Mei 公开系统提示词和工具定义，方便操作者核对模型收到了什么，并在同一批测试中固定版本。不同模型可以通过 Magpie 接入同一套框架，操作者能在 Calyx 核对实际模型和推理强度。开启独立评审会话和恢复创作者原会话也直接对应本基准的两次交接。 [Mei 系统提示词与工具定义](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei 会话操作](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
+
+Codex CLI 提供自己的仓库开发和代码评审流程，也支持工具和扩展。Claude Code 为文件操作、搜索和命令执行提供不同的工具，还有自己的权限机制和子 Agent 支持。这些设计会影响模型如何探索环境、实现作品和验证结果。所有模型统一用 Mei，可以让不同运行的工具接口和会话行为保持一致。横向比较反映的是各模型在这套环境下的表现。 [Codex CLI 文档](https://learn.chatgpt.com/docs/codex/cli) · [Claude Code 工作原理](https://code.claude.com/docs/en/how-claude-code-works)。
+
 ## 如何运行
 
 ### 1. 准备 Mei 和浏览器
@@ -74,7 +88,9 @@ LibreWolf Path: XXX
 bun install --global @sprawling/mei@latest
 ```
 
-在工作区打开新终端，运行 `mei` 进入 Bun 包附带的 Calyx 交互界面。如果找不到该命令，或系统优先找到了其他安装，把 `bun pm bin --global` 输出的目录放到终端 PATH 的最前面。记录 Bun 安装的软件包版本，并在同一批比较中固定版本。在 Magpie 选择模型路由，用 Calyx 的 `/e` 选择推理强度。每个会话的第一条回复结束后，核对并记录 Calyx 显示的实际模型和推理强度。 [Mei 的 Calyx 操作与状态栏](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
+在工作区打开新终端，运行 `mei` 进入 Bun 包附带的 Calyx 交互界面。如果找不到该命令，或系统优先找到了其他安装，把 `bun pm bin --global` 输出的目录放到终端 PATH 的最前面。记录 Bun 安装的软件包版本，并在同一批比较中固定版本。
+
+**创作者和评审者必须锁定同一模型的同一版本，并使用相同的推理强度。** 模型提供 **Max** 时选 Max，否则选该模型可选的最高推理强度。在 Magpie 选择模型路由，用 Calyx 的 `/e` 设置推理强度。生成初稿、独立评审和原会话修订都保持这套设置。每个阶段收到回复后，核对并记录 Calyx 显示的实际模型和推理强度。如果路由无法提供或确认所要求的设置，记为实验偏差。 [Mei 的 Calyx 操作与状态栏](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
 
 在基准仓库之外新建一个可丢弃的空工作区，确保工作区的 `AGENTS.md` 没有额外的基准指令。Mei 以当前账户的权限执行模型生成的工具调用。使用权限和凭据限定在本次任务内的账户。把本地的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，确认 LibreWolf 可执行文件可用，并在测试前检查播放和显示环境。
 
@@ -86,7 +102,7 @@ bun install --global @sprawling/mei@latest
 
 ### 3. 独立评审
 
-在单独的评审工作区里新开一个 Mei 会话。使用与创作者**相同的实际模型版本和推理强度**。创作者收到的任务和交接信息中不要透露配对规则或评审者身份。
+在单独的评审工作区里新开一个 Mei 会话，沿用初稿阶段锁定的模型版本和最高推理强度。创作者收到的任务和交接信息中不要透露配对规则或评审者身份。
 
 把初稿和运行所需的依赖复制到评审工作区，保留它们的相对路径。把本地 BGM 按相同的精确文件名放在 `draft.html` 旁边。以创作者生成的 `prompt.md` 作为评审指令，并转交初稿路径和必要的启动说明。创作者的对话日志、工作笔记、浏览器运行不需要的源码和其他测试结果留在评审工作区之外。
 

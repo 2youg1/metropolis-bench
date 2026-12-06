@@ -46,6 +46,20 @@ LibreWolf Path: XXX
 
 The prompt leaves the technical stack, city plan, visual style, camera, and review criteria open. Its single paragraph also leaves requirement parsing and planning to the creator.
 
+## Why LibreWolf and Mei
+
+### Why LibreWolf
+
+LibreWolf is based on Firefox and enables Resist Fingerprinting (RFP) by default. RFP limits what a page can learn about the machine. It can round reported window dimensions, affect animation timing, and restrict access to graphics driver details. The benchmark keeps these protections on so each model has to use the web APIs and measurements available in the running browser to estimate a workable graphics budget. [LibreWolf defaults](https://librewolf.net/docs/features/#privacy) · [LibreWolf RFP FAQ](https://librewolf.net/docs/faq/#what-are-the-most-common-downsides-of-rfp-resist-fingerprinting) · [MDN on graphics driver information](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_debug_renderer_info).
+
+Stock Firefox offers RFP through its advanced settings. LibreWolf provides the intended privacy baseline in a documented shipping configuration, without requiring each operator to assemble a custom Firefox profile. Chromium-based browsers use Blink and have their own implementations of graphics APIs, timing, and privacy controls. A change to Chromium can change which techniques work and what performance signals a page can observe, even at the same nominal resolution. Holding the LibreWolf version and profile fixed keeps those choices consistent across runs. [Mozilla's RFP documentation](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium's Blink documentation](https://www.chromium.org/blink/).
+
+### Why Mei
+
+Mei is an open-source harness developed by the benchmark maintainer. It exposes one model-facing tool, a persistent Python interpreter within each run. The model can use it to work with files, run installed tools, and inspect captured images. The published system prompt and tool schema make it possible to inspect exactly what Mei supplies and pin that interface for a comparison batch. Magpie handles supported model routes through the same harness, and the operator can check the confirmed model and effort in Calyx. A fresh reviewer session and the resumed creator session fit the two handoffs directly. [Mei tool contract](https://github.com/2youg1/sprawling-agents/blob/main/Mei/TOOL-CONTRACT.md) · [Mei session controls](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
+
+Codex CLI provides a repository coding and review workflow with its own tools and extensions. Claude Code provides separate tools for file operations, search, and shell execution, along with its own permission model and subagent support. Those workflows can shape how a model explores, implements, and verifies the task. Using Mei for every model keeps the tool interface and session behavior comparable across runs. The resulting comparison is about how the models perform in this setup. [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) · [How Claude Code works](https://code.claude.com/docs/en/how-claude-code-works).
+
 ## Run the benchmark
 
 ### 1. Set up Mei and the browser
@@ -56,7 +70,9 @@ Use [Mei](https://github.com/2youg1/sprawling-agents/tree/main/Mei#install) as t
 bun install --global @sprawling/mei@latest
 ```
 
-Open a new terminal and run `mei` from the run workspace to enter Calyx, the interactive interface bundled with the Bun package. If the command is missing or another install takes precedence, put the directory printed by `bun pm bin --global` first on your terminal's PATH. Record the package version Bun installed and pin that version for a comparison batch. Use Magpie to select the model route and Calyx's `/e` command to select effort. Check Calyx's confirmed model and effort for each session after its first response and record both. [Mei's Calyx controls and status line](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
+Open a new terminal and run `mei` from the run workspace to enter Calyx, the interactive interface bundled with the Bun package. If the command is missing or another install takes precedence, put the directory printed by `bun pm bin --global` first on your terminal's PATH. Record the package version Bun installed and pin that version for a comparison batch.
+
+**Lock the creator and reviewer to the exact same model version and the same reasoning effort.** Select **Max** if the model offers it. Otherwise select the highest effort available for that model. Use Magpie to select the route and Calyx's `/e` command to set the effort. Keep those settings for the draft, independent review, and revision. Check and record the confirmed model and effort in Calyx after the response in each phase. If a route cannot supply or confirm the required settings, record the deviation. [Mei's Calyx controls and status line](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions).
 
 Prepare an empty, disposable creator workspace outside the benchmark checkout, with no inherited benchmark instructions in a workspace `AGENTS.md`. Mei runs generated tool calls with the account's permissions. Give the run an account and credentials scoped to the task. Place `Beautiful World (2021 Remastered).flac` in the workspace root and check that the LibreWolf executable is available. Confirm playback and the display setup before the run.
 
@@ -68,7 +84,7 @@ Start a fresh creator session in Mei. Paste the filled-in task prompt as one mes
 
 ### 3. Run the independent review
 
-Open a fresh Mei session in a separate reviewer workspace. Use the **same confirmed model version and reasoning effort** as the creator. Keep the pairing rule and reviewer identity out of the creator's task and handoff.
+Open a fresh Mei session in a separate reviewer workspace. Apply the same model and highest-effort settings used for the draft. Keep the pairing rule and reviewer identity out of the creator's task and handoff.
 
 Copy the draft and only its runtime dependencies into the reviewer workspace, preserving their relative paths. Place the local BGM alongside `draft.html` under the same exact filename. Use the creator's `prompt.md` as the review instruction and supply the draft path and any launch details it needs. Keep creator logs, working notes, source material beyond what the browser needs, and other run results out of the reviewer workspace.
 
