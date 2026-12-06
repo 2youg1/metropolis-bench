@@ -137,7 +137,7 @@ bun install --global @sprawling/mei@latest
 
 创作开始前，从同一份纯净基线准备两个独立工作区。每个根目录里恰好只有两项，一份字节相同的本地 FLAC，以及从同一官方便携版解压出的独立 `LibreWolf/` 目录。两份浏览器都从出厂默认状态起步，不带已有配置、额外扩展或覆盖设置。基准仓库、Git 仓库、`AGENTS.md`、操作者记录和日志都放在起始目录之外。为两份沙箱准备本地 Git、中性的提交身份和一致的换行设置。GitHub 凭据留在两个参测角色之外。 [LibreWolf 官方便携版](https://librewolf.net/installation/windows/#portable-version)。
 
-使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的临时沙箱。隔离两个角色的工作文件、浏览器配置、缓存、会话历史和本地预览服务。评审者只接触自己的工作区和启动程序所需的运行环境。由评审 Agent 主动发起的文件读取必须限于其工作区，操作系统和浏览器为启动程序而加载运行文件属于正常执行。Mei 的 Python 具有运行账号的权限，需要用沙箱或账号实施隔离，并核对工具日志。同一比较批次固定资源配额、显示与刷新率、网络策略、工具权限和时间或费用上限。分别记录两个角色实际使用的浏览器设置和视口。评审者自行配置那份全新的 LibreWolf。 [Mei 执行权限说明](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17)。
+使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的临时沙箱。隔离两个角色的工作文件、浏览器配置、缓存、会话历史和本地预览服务。评审者只接触自己的工作区和启动程序所需的运行环境。由评审 Agent 主动发起的文件读取必须限于其工作区，操作系统和浏览器为启动程序而加载运行文件属于正常执行。Mei 的 Python 具有运行账号的权限，需要用沙箱或账号实施隔离，并核对工具日志。同一比较批次固定资源配额、显示与刷新率、网络策略、工具权限和已有的费用限额。分别记录两个角色实际使用的浏览器设置和视口。评审者自行配置那份全新的 LibreWolf。 [Mei 执行权限说明](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17)。
 
 ### 2. 生成初稿
 
@@ -273,21 +273,38 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "a
 
 把这份 README 和下方文字交给一个能操作终端、本地文件和图形沙箱的独立助手。跑两个参测 Mei 会话需要 Magpie 里已有获准使用的模型路由。只有要发布时才需要登录 GitHub。助手担任操作者，负责安装准备、管理会话、收集记录和获准的上传。两个参测 Agent 只接收协议规定的输入。
 
+### 操作者开跑前检查
+
+发出第一条模型请求之前，在本地完成以下检查。下载文件、准备脚本和操作者记录放在两个参测工作区之外。
+
+| 项目 | 检查方法 |
+| --- | --- |
+| 基准版本和音轨 | 在基准仓库检出目录运行 `git rev-parse HEAD`，记录所用 README 的提交。使用用户给出的运行位置和本地 FLAC。如果指定父目录已经有文件名完全匹配的 `Beautiful World (2021 Remastered).flac`，直接使用该文件。记录 SHA-256（PowerShell 用 `Get-FileHash`，其他环境可用 `shasum -a 256`），有 `ffprobe` 时用它读取时长、采样率和声道数。核对工作区中两份副本的哈希。见[题面中的音轨要求](#任务提示词)。 |
+| Magpie | 打开 [Magpie 桌面端](https://usemagpie.ai)，用 `curl -fsS http://127.0.0.1:3425/v1/models` 检查网关和目标路由，Windows PowerShell 中使用 `curl.exe`。使用用户指定或当前已选的路由，无法确定目标时再问用户。Mei 默认连接该本地地址。如果路由拒绝请求，记录报错，等用户选定路由后再以其他模型开始新的一次运行。 |
+| Mei 和 Calyx | 运行 `bun --version`、`git --version`，再用 `bun pm ls --global` 核对 `@sprawling/mei` 的已装版本。缺少 Bun 版时，用 `bun install --global @sprawling/mei@latest` 安装并记录实际版本。在交互终端进入角色工作区后运行 `mei`。如果命中了其他同名程序，把 `bun pm bin --global` 返回的目录放到当前终端的 `PATH` 最前面。在 Calyx 输入 `/e`，有 `Max` 就选 `Max`，否则选最高档。逐阶段记录实际路由和推理强度。 |
+| 初始工作区 | 下载适合本机的官方便携版 LibreWolf，从同一份从未启动的副本复制出两个角色工作区。Windows 上保留整个解压目录，包括 `LibreWolf-Portable.exe` 和相邻目录。两个工作区的根目录起初都只有 `LibreWolf/` 和 FLAC。为两个环境提供中立的 Git 作者身份，统一换行设置。按[沙箱准备说明](#1-准备-mei-和浏览器)执行，并记录用户同意的任何偏差。 [Windows 便携 ZIP](https://librewolf.net/installation/windows/#portable-version) · [Linux AppImage](https://librewolf.net/installation/linux/#appimage)。 |
+
+每项协议输入作为一条消息发送。在 Calyx 中用 `Shift+Enter` 换行，用 `Enter` 提交。保持终端或其输出记录可用，直到各阶段结束。私下保存 Calyx 的完整 `mei-*.jsonl` 会话日志和捕获目录。评审结束后，用 `/resume <会话日志绝对路径>` 恢复原创作会话。记录各阶段的开始与结束时间，并从 Magpie 的 **Usage** 或 **Requests** 收集该时段的请求。也可通过命令 `magpie usage --csv today` 导出逐请求记录。操作者的沟通和进度播报留在参测会话之外。 [Mei 会话控制](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions) · [Magpie 用量文档](https://github.com/yetone/magpie/blob/main/docs/reference.md)。
+
 ```text
-请担任 Metropolis Bench 的操作者，按这份 README 的同一个版本跑完全程，记录基准提交。以下三件事一次问我，已有答案的跳过。
+请担任 Metropolis Bench 的操作者，按这份 README 的同一个版本跑完全程，记录基准提交。按照「操作者开跑前检查」做准备，复用我已给出或本地已核实的信息。以下事项如果还缺答案，请一次问我。
 1. 在哪个父目录建立本次工作区。
 2. 我本地的 FLAC 文件路径。
-3. 是否授权创建 GitHub 结果仓库、上传通过检查的产物，并向基准仓库提一个只在结果表追加一行的 PR。如果我拒绝发布，仍请完成本地运行。
+3. 是否授权创建 GitHub 结果仓库、上传通过检查的产物，并提 PR 在基准结果表中追加本次运行的一行。如果我拒绝发布，仍请完成本地运行。
 
 在已有权限内自行准备文档所列的工具和图形沙箱。使用 Magpie 已选的模型路由、已有的费用限额和模型最高可用推理档。准备后仍缺少必要运行环境或模型路由时，说明具体阻碍。GitHub 未登录只影响发布。凭据留在参测工作区之外。
 
 按 README 准备两份彼此隔离、起始内容一致的工作区。在 Mei 中给创作者发送固定英文题面。保存初稿及其提交 ID，核对创作者的预览服务已关闭，再关闭并保留完整创作会话。只把提交中的 draft.html 和 prompt.md 转入干净的评审工作区。发给评审者的消息仅两行，依次为该工作区中 prompt.md、draft.html 的绝对路径。收取评审者亲自提交的 feedback.md 和提交 ID。只把反馈原文件放回创作工作区，从完整日志恢复原会话，仅发送反馈路径，收取创作者自己的终稿提交。只按 Continue 规则恢复有证据的技术中断。不要代任何参测者创作、调试、评价、补交文件或制作提交。
 
-核验三次提交，记录可复查的证据和 API 成本，回放封存的作品。缺少的测量或音源版本如实标为未测。检查所有待上传历史。获准时，新开独立的发布会话创建结果仓库、上传符合条件的原始提交，并提 PR 在主 README 的结果表中追加本次运行的一行，或整理好材料交给我手动发布。最后给我本地记录、各阶段提交 ID 和已发布链接。若中途停止，报告实际阶段和原因。
+核验三次提交，记录可复查的证据、实际技术栈、各阶段耗时和 API 成本，回放封存的作品。缺少的测量或音源版本如实标为未测。检查所有待上传历史。获准时，新开独立的发布会话创建结果仓库、上传符合条件的原始提交，并提 PR 在主 README 的结果表中追加本次运行的一行，或整理好材料交给我手动发布。最后给我本地记录、各阶段提交 ID 和已发布链接。若中途停止，报告实际阶段和原因。
 ```
 
 ## 测试结果表
 
-每次结果 PR 只在[主 README 的测试结果表](README.md#benchmark-runs)追加一行。填写开跑日期（`YYYY-MM-DD`）、实际使用的 Provider、确切的模型 ID 或版本、实际推理强度 Effort（如 `high` 或 `xhigh`），以及可核实的运行结果。若提前停止，写明阶段和原因。
+每次结果 PR 在[主 README 的测试结果表](README.md#benchmark-runs)追加一行，记录一次运行。填写开跑日期（`YYYY-MM-DD`）、实际使用的 Provider、确切的模型 ID 或版本、实际推理强度 Effort（如 `high` 或 `xhigh`），以及可核实的运行结果。若提前停止，写明阶段和原因。
 
 “Draft / Final” 一栏分别链接各自原始提交中的初稿和终稿 HTML，缺哪一版就注明原因。“Results repository” 一栏用运行 ID 链接到结果仓库中锁定到具体提交的操作者记录。“Total API cost” 填初稿、评审和修订三个阶段的 API 总费用，计入收费重试，写明金额、币种及是否已与账单核对。只掌握部分金额时标为 `partial`，金额未知时填 `unknown`。
+
+“Tech stack” 一栏填写交付的 HTML 实际使用的渲染 API 和主要引擎或库。版本可核实就一起填写，初稿和终稿的技术栈如果有变化，分别注明。
+
+“Elapsed time” 一栏填写初稿、评审和修订三个阶段的实际耗时之和。每个阶段从发出协议规定的消息开始，到该阶段交付或停止为止，计入该阶段内允许的 `Continue`。各阶段的耗时明细写入操作者记录。环境准备、阶段间文件交接和操作者回放另计。中途停止时将已测耗时标为 `partial`，并写明覆盖的阶段。耗时受 API 供应商的实际生成吞吐量（TPS，每秒生成的 Token 数）和本地工具执行影响。同一模型的耗时也可能有很大波动，只反映当次测试，供参考。基准本身没有时间限制。
