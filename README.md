@@ -108,7 +108,11 @@ After the revision, the operator can replay both versions under the same conditi
 
 ## Results
 
-No runs have been published yet. Store each published run under `results/<model-version>-<effort>-<run-id>/`. The run ID keeps repeats distinct.
+| Run | Effort | Outcome | Estimated API cost |
+| --- | --- | --- | --- |
+| [DeepSeek V4.1 Flash · 2026-12-07 · Run 01](results/deepseek-v4.1-flash-max-20261207-01/run.md) | Max | Mei stopped during draft setup on an unsupported tool call | $0.037950120 |
+
+Store each published run under `results/<model-version>-<effort>-<run-id>/`. The run ID keeps repeats distinct. Publish an operator report for a stopped run with the last completed step and its available usage.
 
 ```text
 results/
