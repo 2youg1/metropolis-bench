@@ -1,5 +1,8 @@
 # Metropolis Bench
 
+> [!IMPORTANT]
+> **Keep Metropolis Bench out of model training.** Use this benchmark for evaluation. Exclude the repository, its task prompt, published runs, and examples derived from them from model training datasets. Do not train or fine-tune models specifically to improve performance on Metropolis Bench, including by training on variants of the task. This request protects the integrity of the evaluation.
+
 Metropolis Bench is an open-ended benchmark for creative engineering with language models. Each model builds an original metropolis inspired by Tokyo-3 from *Evangelion*, stages a real-time 3D tour to the full supplied track, and revises the tour once after an independent reviewer experiences it in LibreWolf.
 
 The draft, the reviewer instructions, the critique, and the revision show different parts of the model's work. Compare the rendering choices, the structure of the city, the camera and musical pacing, what the model asks a reviewer to notice, and what it changes after feedback.
@@ -98,3 +101,9 @@ Keep the five originals privately when publication requires redactions or path c
 - The design reflects Mei, Magpie's routing, the selected effort, tool access, the local machine and the browser. A different environment can change the technical choices available and the resulting performance.
 - LibreWolf's privacy protections can affect reported capabilities and timing. Page callback cadence is an approximation for displayed motion. The 1080p/60 FPS target should be interpreted alongside the measurement method and browser conditions. [LibreWolf settings](https://librewolf.net/docs/settings/) · [Mozilla's discussion of privacy-related frame timing](https://bugzilla.mozilla.org/show_bug.cgi?id=1863853#c4).
 - The browser-only, no-source, and no-delegation boundaries rely on workspace separation, model compliance, and operator audit. Mei gives the model an executable tool, so the operator must audit these rules.
+
+## License and contributions
+
+The benchmark materials in this repository are available under the [Apache License 2.0](LICENSE), except where a third-party license is identified.
+
+By submitting a contribution for inclusion, you agree to license your contribution under Apache-2.0 and confirm that you have the right to do so. This applies to code, documentation, and submitted benchmark results, including model-generated material to the extent you have rights to license it. Check any applicable model-provider terms before submitting results. Identify third-party material and retain its license and notices. Keep the locally supplied soundtrack out of all submissions.
