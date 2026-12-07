@@ -48,7 +48,7 @@ The workspace, which contains only a fresh copy of LibreWolf and the BGM you nee
 
 **BGM 由操作者在本地提供。** 将自己的 `Beautiful World (2021 Remastered).flac` 放在工作区根目录，与 `draft.html` 和 `final.html` 同目录。两版 HTML 都按相对文件名加载音轨。禁止将音轨嵌入 HTML、脚本、数据 URL 或其他产物，也请勿把音轨提交到 Git 或上传到 Release。
 
-维护者使用的参考文件为双声道、96 kHz、24 bit，全长 317.4 秒，文件 SHA-256 为 `89882322caf2fff359416103925ae147f7e2b823e2a480e0d11de683238ed104`。其他提交者可以用自己持有的同一首歌的 FLAC，按指定文件名放置。记录文件哈希、时长、采样率、声道数，以及已知的发行版本。哈希标识的是文件字节，单改标签也会改变哈希。同批模型的主测试以及两个角色都使用字节相同的音频。
+维护者测试时使用的是一份 5 分 17 秒的 FLAC，采样率 96 kHz，位深 24 位，码率 3052 kbps。以自己能取得的同一首歌的 FLAC 为准，按指定文件名放置。不同来源的版本在时长和编码规格上可以有差异。两个角色使用同一份本地文件，同一批对照测试也沿用这份文件。
 
 ## 为什么这样设计
 
@@ -93,6 +93,8 @@ LibreWolf 基于 Firefox，默认开启 Resist Fingerprinting（RFP，防指纹�
 
 原版 Firefox 可以通过高级设置开启 RFP。LibreWolf 把本基准需要的隐私设置作为有文档的出厂配置提供，测试者无需自行拼装 Firefox 配置。Chromium 系浏览器采用 Blink，在图形 API、计时和隐私防护上有自己的实现。换用 Chromium，即使标称分辨率相同，能用的渲染方案和网页能观测到的性能信息也可能变化。记录每次使用的浏览器版本和配置，便于比较这些差异。 [Mozilla 的 RFP 文档](https://support.mozilla.org/en-US/kb/resist-fingerprinting) · [Chromium 的 Blink 文档](https://www.chromium.org/blink/)。
 
+LibreWolf 默认还启用严格模式的增强型跟踪保护，并内置 uBlock Origin 过滤规则。有些网站依赖这些默认设置会拦截或限制的 Cookie、嵌入内容或第三方脚本，文档页面、在线服务或外部资源可能出现功能异常或无法加载。从这套默认设置起步，除了图形能力方面的限制，也给各次运行提供了一致的网站兼容性条件。记录实际遇到的故障，以及 Agent 为特定网站做过的设置修改。 [LibreWolf 默认设置](https://librewolf.net/docs/features/#privacy) · [Mozilla 关于跟踪保护与网站异常的说明](https://support.mozilla.org/en-US/kb/enhanced-tracking-protection-firefox-desktop#w_what-to-do-if-a-site-seems-broken)。
+
 #### 浏览器配置也是测试项
 
 让所选技术栈在指定的 LibreWolf 中真正跑起来，本身就是一道工程题。创作者要自行启动浏览器，诊断实际遇到的现象，决定是调整配置、修复实现，还是更换渲染方案。如果它始终没能解决浏览器配置或渲染器问题，就按实际停下的环节记录失败。诊断由模型完成。下表供操作者事后解读结果。
@@ -135,9 +137,9 @@ bun install --global @sprawling/mei@latest
 
 **创作者和评审者必须锁定同一模型的同一版本，并使用相同的推理强度。** 模型提供 **Max** 时选 Max，否则选该模型可选的最高推理强度。在 Magpie 选择模型路由，用 Calyx 的 `/e` 设置推理强度。生成初稿、独立评审和原会话修订都保持这套设置。每个阶段收到回复后，核对并记录 Calyx 显示的实际模型和推理强度。如果路由无法提供或确认所要求的设置，记为实验偏差。 [Mei 的 Calyx 操作与状态栏](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions)。
 
-创作开始前，从同一份纯净基线准备两个独立工作区。每个根目录里恰好只有两项，一份字节相同的本地 FLAC，以及从同一官方便携版解压出的独立 `LibreWolf/` 目录。两份浏览器都从出厂默认状态起步，不带已有配置、额外扩展或覆盖设置。基准仓库、Git 仓库、`AGENTS.md`、操作者记录和日志都放在起始目录之外。为两份沙箱准备本地 Git、中性的提交身份和一致的换行设置。GitHub 凭据留在两个参测角色之外。 [LibreWolf 官方便携版](https://librewolf.net/installation/windows/#portable-version)。
+创作开始前，从同一份纯净基线准备两个独立工作区。每个根目录里恰好只有两项，同一份本地 FLAC 的副本，以及从同一官方便携版解压出的独立 `LibreWolf/` 目录。两份浏览器都从出厂默认状态起步，不带已有配置、额外扩展或覆盖设置。基准仓库、Git 仓库、`AGENTS.md`、操作者记录和日志都放在起始目录之外。为两份沙箱准备本地 Git、中性的提交身份和一致的换行设置。GitHub 凭据留在两个参测角色之外。 [LibreWolf 官方便携版](https://librewolf.net/installation/windows/#portable-version)。
 
-使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的临时沙箱。隔离两个角色的工作文件、浏览器配置、缓存、会话历史和本地预览服务。评审者只接触自己的工作区和启动程序所需的运行环境。由评审 Agent 主动发起的文件读取必须限于其工作区，操作系统和浏览器为启动程序而加载运行文件属于正常执行。Mei 的 Python 具有运行账号的权限，需要用沙箱或账号实施隔离，并核对工具日志。同一比较批次固定资源配额、显示与刷新率、网络策略、工具权限和时间或费用上限。分别记录两个角色实际使用的浏览器设置和视口。评审者自行配置那份全新的 LibreWolf。 [Mei 执行权限说明](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17)。
+使用至少 **4 vCPU 和 8 GB 内存**、具备图形环境的临时沙箱。隔离两个角色的工作文件、浏览器配置、缓存、会话历史和本地预览服务。评审者只接触自己的工作区和启动程序所需的运行环境。由评审 Agent 主动发起的文件读取必须限于其工作区，操作系统和浏览器为启动程序而加载运行文件属于正常执行。Mei 的 Python 具有运行账号的权限，需要用沙箱或账号实施隔离，并核对工具日志。同一比较批次固定资源配额、显示与刷新率、网络策略、工具权限和已有的费用限额。分别记录两个角色实际使用的浏览器设置和视口。评审者自行配置那份全新的 LibreWolf。 [Mei 执行权限说明](https://github.com/2youg1/sprawling-agents/blob/6ee08881b0a0d138435894db3fca3ccc3bdff87d/Mei/README.md#L17)。
 
 ### 2. 生成初稿
 
@@ -181,7 +183,7 @@ Mei 在每次请求中带上累积的会话历史，没有自动上下文压缩�
 
 终稿交付后，在相同播放条件下比较封存的两版作品。创作者自己测到了什么、操作者能复现什么，分别记录。核对私下保留的工具日志，违规运行记为无效。
 
-**在一台沙箱上核对 60 FPS。** 前台完整播放全曲，记录 HTML 提交、音频哈希、沙箱与浏览器版本、屏幕刷新率、实际视口，以及能观察到的渲染尺寸或缩放。注明测量来源和覆盖的时段。屏幕设置为 60 Hz、页面角落显示的计数、`requestAnimationFrame` 回调频率，各自描述不同的信号。在 Windows 上，如果能从 PresentMon 的显示跟踪中认出承载作品的 LibreWolf 进程和呈现表面，可采集帧的实际显示时间，并记录怎么确认归属。仅有合成器数据时，其中也可能含有重复画面。 [MDN 动画帧回调说明](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [PresentMon 帧指标](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md)。
+**在一台沙箱上核对 60 FPS。** 前台完整播放全曲，记录 HTML 提交、已知的音轨版本或时长、操作系统、沙箱与浏览器版本、屏幕刷新率、实际视口，以及能观察到的渲染尺寸或缩放。注明测量来源和覆盖的时段。屏幕设置为 60 Hz、页面角落显示的计数、`requestAnimationFrame` 回调频率，各自描述不同的信号。在 Windows 上，如果能从 PresentMon 的显示跟踪中认出承载作品的 LibreWolf 进程和呈现表面，可采集帧的实际显示时间，并记录怎么确认归属。仅有合成器数据时，其中也可能含有重复画面。 [MDN 动画帧回调说明](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) · [PresentMon 帧指标](https://github.com/GameTechDev/PresentMon/blob/main/README-ConsoleApplication.md)。
 
 有可归属的呈现数据时，报告完整播放的平均显示 FPS、帧显示间隔的第 99 百分位数（毫秒）、最长一次画面停留，以及可见卡顿在曲目中的位置。60 FPS 对应每帧约 16.67 毫秒。例如在 60 Hz 屏幕上，可以同时报告多少个显示间隔超过 25 毫秒、总共测到多少个间隔，描述这次回放的卡顿。只有页面遥测时注明来源，实际呈现帧率记为未验证。要声称能跨沙箱复现，就用**同一提交、同一份音频**在另一份独立配置的沙箱重放，逐台列结果，保留未达目标的记录。一次播放中最慢的帧和有多少台沙箱能复现，各有自己的分母。
 
@@ -197,7 +199,7 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -ar 48
 ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "adelay=2000:all=1" -c:a flac "../private-offset/Beautiful World (2021 Remastered).flac"
 ```
 
-另行取得的同曲不同母带、前奏留白、时长或剪辑版本，可以检验真实发行差异。记录两份文件的身份、巡游是否随各自音轨开始及结束，以及同一个可辨认的音乐事件和画面事件各自发生在何时。结论列明实际试过的文件，生成的对照标为合成，手头没有的发行版本标为未测。复测不给模型追加轮次。公开测量结果和哈希，音频全部留在本地。
+另行取得的同曲不同母带、前奏留白、时长或剪辑版本，可以检验真实发行差异。记录两份文件已知的版本或时长、巡游是否随各自音轨开始及结束，以及同一个可辨认的音乐事件和画面事件各自发生在何时。结论列明实际试过的文件，生成的对照标为合成，手头没有的发行版本标为未测。复测不给模型追加轮次。公开测量结果，音频全部留在本地。
 
 上传者可以选一次具体的交流，追到它对作品的实际影响。写清读者可以在哪里回放这个段落，或怎样找到对应操作。
 
@@ -221,7 +223,7 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "a
 | `final.html` | 创作者进行一轮修订后交付的单文件 HTML。 |
 | `README.md` | 创作者必须列出未内嵌资源。自发写下的浏览器观察或设计估计也随原文保留。 |
 
-如果公开时需要删减信息或清理路径，私下保留五项原始产物，并说明公开版本改了什么。在单独的操作者记录（例如 `run.md`）中列出运行日期、基准的 Git 提交、Mei 和 LibreWolf 版本、各阶段的实际模型和推理强度、环境与工具设置、音频文件名和时长、两版 HTML 各自的依赖版本、可获得的耗时、Token 和工具调用数据、续跑和实验偏差。按下文的方法报告 API 成本。完整的工具和会话日志默认私下保存。
+如果公开时需要删减信息或清理路径，私下保留五项原始产物，并说明公开版本改了什么。在单独的操作者记录（例如 `run.md`）中列出运行日期、基准的 Git 提交、Mei 和 LibreWolf 版本、各阶段的实际模型和推理强度、操作系统版本、环境与工具设置、音频文件名和已知时长、两版 HTML 各自的依赖版本、可获得的耗时、Token 和工具调用数据、续跑和实验偏差。按下文的方法报告 API 成本。完整的工具和会话日志默认私下保存。
 
 ### 三次 Git 提交与仓库卫生
 
@@ -273,21 +275,40 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "a
 
 把这份 README 和下方文字交给一个能操作终端、本地文件和图形沙箱的独立助手。跑两个参测 Mei 会话需要 Magpie 里已有获准使用的模型路由。只有要发布时才需要登录 GitHub。助手担任操作者，负责安装准备、管理会话、收集记录和获准的上传。两个参测 Agent 只接收协议规定的输入。
 
+### 操作者开跑前检查
+
+发出第一条模型请求之前，在本地完成以下检查。下载文件、准备脚本和操作者记录放在两个参测工作区之外。
+
+| 项目 | 检查方法 |
+| --- | --- |
+| 基准版本和音轨 | 在基准仓库检出目录运行 `git rev-parse HEAD`，记录所用 README 的提交。使用用户给出的运行位置和本地 FLAC。如果指定父目录已经有文件名完全匹配的 `Beautiful World (2021 Remastered).flac`，直接使用该文件。把这份本地 FLAC 复制到两个工作区，统一使用指定文件名。见[题面中的音轨要求](#任务提示词)。 |
+| Magpie | 打开 [Magpie 桌面端](https://usemagpie.ai)，用 `curl -fsS http://127.0.0.1:3425/v1/models` 检查网关和目标路由，Windows PowerShell 中使用 `curl.exe`。使用用户指定或当前已选的路由，无法确定目标时再问用户。Mei 默认连接该本地地址。如果路由拒绝请求，记录报错，等用户选定路由后再以其他模型开始新的一次运行。 |
+| Mei 和 Calyx | 运行 `bun --version`、`git --version`，再用 `bun pm ls --global` 核对 `@sprawling/mei` 的已装版本。缺少 Bun 版时，用 `bun install --global @sprawling/mei@latest` 安装并记录实际版本。在交互终端进入角色工作区后运行 `mei`。如果命中了其他同名程序，把 `bun pm bin --global` 返回的目录放到当前终端的 `PATH` 最前面。在 Calyx 输入 `/e`，有 `Max` 就选 `Max`，否则选最高档。逐阶段记录实际路由和推理强度。 |
+| 初始工作区 | 下载适合本机的官方便携版 LibreWolf，从同一份从未启动的副本复制出两个角色工作区。Windows 上保留整个解压目录，包括 `LibreWolf-Portable.exe` 和相邻目录。两个工作区的根目录起初都只有 `LibreWolf/` 和 FLAC。为两个环境提供中立的 Git 作者身份，统一换行设置。按[沙箱准备说明](#1-准备-mei-和浏览器)执行，并记录用户同意的任何偏差。 [Windows 便携 ZIP](https://librewolf.net/installation/windows/#portable-version) · [Linux AppImage](https://librewolf.net/installation/linux/#appimage)。 |
+
+每项协议输入作为一条消息发送。在 Calyx 中用 `Shift+Enter` 换行，用 `Enter` 提交。保持终端或其输出记录可用，直到各阶段结束。私下保存 Calyx 的完整 `mei-*.jsonl` 会话日志和捕获目录。评审结束后，用 `/resume <会话日志绝对路径>` 恢复原创作会话。记录各阶段的开始与结束时间，并从 Magpie 的 **Usage** 或 **Requests** 收集该时段的请求。也可通过命令 `magpie usage --csv today` 导出逐请求记录。操作者的沟通和进度播报留在参测会话之外。 [Mei 会话控制](https://github.com/2youg1/sprawling-agents/blob/main/Mei/README.md#2-continue-or-switch-sessions) · [Magpie 用量文档](https://github.com/yetone/magpie/blob/main/docs/reference.md)。
+
 ```text
-请担任 Metropolis Bench 的操作者，按这份 README 的同一个版本跑完全程，记录基准提交。以下三件事一次问我，已有答案的跳过。
+请担任 Metropolis Bench 的操作者，按这份 README 的同一个版本跑完全程，记录基准提交。按照「操作者开跑前检查」做准备，复用我已给出或本地已核实的信息。以下事项如果还缺答案，请一次问我。
 1. 在哪个父目录建立本次工作区。
 2. 我本地的 FLAC 文件路径。
-3. 是否授权创建 GitHub 结果仓库、上传通过检查的产物，并向基准仓库提一个只在结果表追加一行的 PR。如果我拒绝发布，仍请完成本地运行。
+3. 是否授权创建 GitHub 结果仓库、上传通过检查的产物，并提 PR 在基准结果表中追加本次运行的一行。如果我拒绝发布，仍请完成本地运行。
 
 在已有权限内自行准备文档所列的工具和图形沙箱。使用 Magpie 已选的模型路由、已有的费用限额和模型最高可用推理档。准备后仍缺少必要运行环境或模型路由时，说明具体阻碍。GitHub 未登录只影响发布。凭据留在参测工作区之外。
 
 按 README 准备两份彼此隔离、起始内容一致的工作区。在 Mei 中给创作者发送固定英文题面。保存初稿及其提交 ID，核对创作者的预览服务已关闭，再关闭并保留完整创作会话。只把提交中的 draft.html 和 prompt.md 转入干净的评审工作区。发给评审者的消息仅两行，依次为该工作区中 prompt.md、draft.html 的绝对路径。收取评审者亲自提交的 feedback.md 和提交 ID。只把反馈原文件放回创作工作区，从完整日志恢复原会话，仅发送反馈路径，收取创作者自己的终稿提交。只按 Continue 规则恢复有证据的技术中断。不要代任何参测者创作、调试、评价、补交文件或制作提交。
 
-核验三次提交，记录可复查的证据和 API 成本，回放封存的作品。缺少的测量或音源版本如实标为未测。检查所有待上传历史。获准时，新开独立的发布会话创建结果仓库、上传符合条件的原始提交，并提 PR 在主 README 的结果表中追加本次运行的一行，或整理好材料交给我手动发布。最后给我本地记录、各阶段提交 ID 和已发布链接。若中途停止，报告实际阶段和原因。
+核验三次提交，记录可复查的证据、操作系统、实际技术栈、各阶段耗时和 API 成本，回放封存的作品。缺少的测量或音源版本如实标为未测。检查所有待上传历史。获准时，新开独立的发布会话创建结果仓库、上传符合条件的原始提交，并提 PR 在主 README 的结果表中追加本次运行的一行，或整理好材料交给我手动发布。最后给我本地记录、各阶段提交 ID 和已发布链接。若中途停止，报告实际阶段和原因。
 ```
 
 ## 测试结果表
 
-每次结果 PR 只在[主 README 的测试结果表](README.md#benchmark-runs)追加一行。填写开跑日期（`YYYY-MM-DD`）、实际使用的 Provider、确切的模型 ID 或版本、实际推理强度 Effort（如 `high` 或 `xhigh`），以及可核实的运行结果。若提前停止，写明阶段和原因。
+每次结果 PR 在[主 README 的测试结果表](README.md#benchmark-runs)追加一行，记录一次运行。填写开跑日期（`YYYY-MM-DD`）、实际使用的 Provider、确切的模型 ID 或版本、实际推理强度 Effort（如 `high` 或 `xhigh`），以及可核实的运行结果。若提前停止，写明阶段和原因。
 
 “Draft / Final” 一栏分别链接各自原始提交中的初稿和终稿 HTML，缺哪一版就注明原因。“Results repository” 一栏用运行 ID 链接到结果仓库中锁定到具体提交的操作者记录。“Total API cost” 填初稿、评审和修订三个阶段的 API 总费用，计入收费重试，写明金额、币种及是否已与账单核对。只掌握部分金额时标为 `partial`，金额未知时填 `unknown`。
+
+“Operating system” 一栏填写参测时运行 LibreWolf 的操作系统和版本，例如 Windows 11 25H2 或 Debian 13。不同阶段使用的系统有差异时，在操作者记录里说明。
+
+“Tech stack” 一栏填写交付的 HTML 实际使用的渲染 API 和主要引擎或库。版本可核实就一起填写，初稿和终稿的技术栈如果有变化，分别注明。
+
+“Phase durations” 一栏按初稿、评审、修订的顺序分别填写三个阶段的实际耗时。例如 `Draft 1h 02m / Review 24m / Revision 18m`。每个阶段从发出协议规定的消息开始，到该阶段交付或停止为止，计入该阶段内允许的 `Continue`。起止时间写入操作者记录，环境准备、阶段间文件交接和操作者回放另计。中途停止时注明该阶段未交付，未进入的阶段用 `—` 表示。耗时受 API 供应商的实际生成吞吐量（TPS，每秒生成的 Token 数）和本地工具执行影响。同一模型的耗时也可能有很大波动，只反映当次测试，供参考。基准本身没有时间限制。
