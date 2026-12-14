@@ -305,6 +305,8 @@ ffmpeg -nostdin -n -i "Beautiful World (2021 Remastered).flac" -map 0:a:0 -af "a
 
 ## 测试结果表
 
+主表的 [Slop writing](docs/slop-writing.md) 栏记录五份模型交付物中 **But rather / Not X, but Y** 的人工复核次数，按此顺序分列。它只作行文诊断，不计入成绩或协议有效性。
+
 每次结果 PR 在[主 README 的测试结果表](README.md#benchmark-runs)追加一行，记录一次运行。填写开跑日期（`YYYY-MM-DD`）、实际使用的 Provider、确切的模型 ID 或版本、实际推理强度 Effort（如 `high` 或 `xhigh`），以及可核实的运行结果。若提前停止，写明阶段和原因。
 
 “Draft / Final” 一栏分别链接各自原始提交中的初稿和终稿 HTML，缺哪一版就注明原因。“Results repository” 一栏用运行 ID 链接到结果仓库中锁定到具体提交的操作者记录。“API-equivalent cost” 一栏按供应商的 API 费率填写初稿、评审和修订三个阶段的估算金额及币种，计入应收费的重试。订阅和按量 API 使用相同的计算口径。只掌握部分金额时标为 `partial`，金额未知时填 `unknown`。
